@@ -98,8 +98,7 @@
       } catch (error) { state.runs = []; }
       defaultOpenRun();
     }
-    function fillViewSelect() {
-      const select = document.getElementById("view-select");
+    function fillViewSelect(select = document.getElementById("view-select")) {
       if (!select) return;
       select.replaceChildren();
       const add = (parent, value, label) => {
@@ -234,7 +233,7 @@
       });
       toolbar.append(select);
       panel.append(toolbar, el("p", "muted", `Arithmetic average of valid engineering values per time bucket · ${state.selected || "no sensor selected"}`));
-      fillViewSelect();
+      fillViewSelect(select);
       const chart = el("div", "chart-wrap");
       chart.id = "history-chart";
       chart.setAttribute("aria-live", "polite");
