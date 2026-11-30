@@ -87,7 +87,38 @@
     const systemId = path[0] === "systems" && path.length === 2 ? decodeURIComponent(path[1])
       : (path[0] === "lab" || path[0] === "neo") && path[1] === "systems" && path.length === 3 ? decodeURIComponent(path[2]) : null;
     const ranges = ["1m", "5m", "10m", "30m", "1h", "6h", "24h", "7d"];
-    const state = { system: null, sensors: [], selected: null, range: "1h" };
+    const state = { system: null, sensors: [], selected: null, range: "1h", runs: [], run: null, viewChosen: false };
+    const defaultOpenRun = () => {
+      if (!state.viewChosen) state.run = state.runs.find(run => run.open)?.id ?? null;
+      else if (state.run !== null && !state.runs.some(run => run.id === state.run)) state.run = null;
+    };
+    async function loadRuns() {
+      try {
+        state.runs = (await getJson(`/api/lab/systems/${encodeURIComponent(systemId)}/runs`)).runs;
+      } catch (error) { state.runs = []; }
+      defaultOpenRun();
+    }
+    function fillViewSelect() {
+      const select = document.getElementById("view-select");
+      if (!select) return;
+      select.replaceChildren();
+      const add = (parent, value, label) => {
+        const option = el("option", "", label);
+        option.value = value;
+        option.selected = value === (state.run === null ? `range:${state.range}` : `run:${state.run}`);
+        parent.append(option);
+      };
+      if (state.runs.length) {
+        const group = el("optgroup");
+        group.label = "Runs";
+        for (const run of state.runs) add(group, `run:${run.id}`, run.open ? `${run.label} (running)` : run.label);
+        select.append(group);
+      }
+      const recent = el("optgroup");
+      recent.label = "Recent";
+      for (const range of ranges) add(recent, `range:${range}`, `Last ${range}`);
+      select.append(recent);
+    }
     const el = (tag, cls, text) => {
       const node = document.createElement(tag);
       if (cls) node.className = cls;
@@ -131,6 +162,7 @@
       state.sensors = latest.sensors;
       state.demo = latest.demo;
       if (!state.selected || !state.sensors.some(s => s.id === state.selected)) state.selected = state.sensors[0]?.id;
+      await loadRuns();
       renderSystem();
       await loadHistory();
     }
@@ -151,7 +183,10 @@
       }
       document.getElementById("demo-label").textContent = latest.demo ? "Demo data · no database connection" : "Public live system";
       document.getElementById("refresh-error").textContent = "";
-      await loadHistory(false);
+      const before = JSON.stringify([state.runs, state.run]);
+      await loadRuns();
+      if (JSON.stringify([state.runs, state.run]) !== before) { fillViewSelect(); await loadHistory(); }
+      else await loadHistory(false);
     }
     function renderSystem() {
       root.replaceChildren();
@@ -188,16 +223,18 @@
       const toolbar = el("div", "topline");
       toolbar.append(el("h2", "", "History"));
       const select = el("select");
-      select.setAttribute("aria-label", "History time range");
-      for (const range of ranges) {
-        const option = el("option", "", range);
-        option.value = range;
-        option.selected = range === state.range;
-        select.append(option);
-      }
-      select.addEventListener("change", async () => { state.range = select.value; await loadHistory(); });
+      select.id = "view-select";
+      select.setAttribute("aria-label", "History run or time range");
+      select.addEventListener("change", async () => {
+        const [kind, value] = select.value.split(":");
+        state.viewChosen = true;
+        if (kind === "run") state.run = Number(value);
+        else { state.run = null; state.range = value; }
+        await loadHistory();
+      });
       toolbar.append(select);
       panel.append(toolbar, el("p", "muted", `Arithmetic average of valid engineering values per time bucket · ${state.selected || "no sensor selected"}`));
+      fillViewSelect();
       const chart = el("div", "chart-wrap");
       chart.id = "history-chart";
       chart.setAttribute("aria-live", "polite");
@@ -297,18 +334,18 @@
     async function loadHistory(showLoading = true) {
       const chart = document.getElementById("history-chart");
       if (!chart || !state.selected) return;
-      const selected = state.selected, range = state.range;
+      const selected = state.selected, range = state.range, run = state.run;
       if (showLoading) {
         state.history = null;
         chart.replaceChildren(el("p", "muted", "Loading history…"));
       }
       try {
-        const data = await getJson(`/api/lab/systems/${encodeURIComponent(systemId)}/history?sensor_id=${encodeURIComponent(selected)}&range=${encodeURIComponent(range)}`);
-        if (!chart.isConnected || state.selected !== selected || state.range !== range) return;
+        const data = await getJson(`/api/lab/systems/${encodeURIComponent(systemId)}/history?sensor_id=${encodeURIComponent(selected)}&range=${encodeURIComponent(range)}${run === null ? "" : `&run_id=${run}`}`);
+        if (!chart.isConnected || state.selected !== selected || state.range !== range || state.run !== run) return;
         state.history = data;
         renderChart(chart, data);
       } catch (error) {
-        if (chart.isConnected && state.selected === selected && state.range === range)
+        if (chart.isConnected && state.selected === selected && state.range === range && state.run === run)
           chart.replaceChildren(el("p", "muted error", error.message));
       }
     }

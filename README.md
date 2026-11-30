@@ -103,6 +103,11 @@ The general-purpose logger is an **opt-in prototype**; the existing
 `voltmeter` command and current `readings` table remain the production path. No
 existing rows are migrated or modified.
 
+- **Runs:** create the `public.lab_runs` table (one open run per system), then
+  `python scripts/lab_run.py start "Cooldown 1"` prints SQL to paste into the admin SQL console
+  (also `end`, `list`).
+  The dashboard API `GET /api/lab/systems/{id}/runs` and `history?run_id=` read it, so the
+  dashboard's read-only role needs `SELECT` on `public.lab_runs`. Override the table with `LAB_RUNS_TABLE`.
 - A generic timezone-aware measurement contract is in `voltmeter/measurements.py`;
   a validated public sensor catalog example is in `examples/lab-catalog.yaml`.
 - A separate logger/plugin configuration example is in `examples/lab-logger.yaml`.

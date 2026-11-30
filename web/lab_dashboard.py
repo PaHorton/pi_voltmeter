@@ -7,7 +7,7 @@ import re
 import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from typing import Any, Dict, List
+from typing import Any, Dict, List, Optional
 
 from fastapi import APIRouter, HTTPException, Query
 from fastapi.responses import HTMLResponse
@@ -33,18 +33,26 @@ _RANGES = {
 }
 _TARGET_POINTS = 300
 _MAX_HISTORY_POINTS = 500
+_MAX_RUNS = 50
 
 
 def demo_enabled() -> bool:
     return os.environ.get("DEMO_MODE", "").lower() in {"1", "true", "yes"}
 
 
-def _table() -> str:
-    qualified = os.environ.get("LAB_MEASUREMENTS_TABLE", "public.lab_measurements")
-    parts = qualified.split(".")
+def _identifier(env: str, default: str) -> str:
+    parts = os.environ.get(env, default).split(".")
     if not 1 <= len(parts) <= 2 or any(not _IDENT.fullmatch(part) for part in parts):
-        raise ValueError("LAB_MEASUREMENTS_TABLE must be a plain table identifier")
+        raise ValueError(f"{env} must be a plain table identifier")
     return ".".join(parts)
+
+
+def _table() -> str:
+    return _identifier("LAB_MEASUREMENTS_TABLE", "public.lab_measurements")
+
+
+def _runs_table() -> str:
+    return _identifier("LAB_RUNS_TABLE", "public.lab_runs")
 
 
 def _connect():
@@ -164,8 +172,43 @@ def _bucket_seconds(range_s: int) -> int:
     return max(1, math.ceil(range_s / _TARGET_POINTS))
 
 
+def _run_json(run: Dict[str, Any]) -> Dict[str, Any]:
+    return {"id": run["id"], "label": run["label"],
+            "started_at": run["started_at"].isoformat(),
+            "ended_at": run["ended_at"].isoformat() if run["ended_at"] else None,
+            "open": run["ended_at"] is None}
+
+
+def _demo_run() -> Dict[str, Any]:
+    return {"id": 1, "label": "Demo run", "ended_at": None,
+            "started_at": datetime.now(timezone.utc) - timedelta(minutes=30)}
+
+
+def fetch_runs(system: System) -> List[Dict[str, Any]]:
+    sql = (f"SELECT id, label, started_at, ended_at FROM {_runs_table()} "
+           "WHERE system_id = %s ORDER BY started_at DESC, id DESC LIMIT %s")
+    with _connect() as conn, conn.cursor() as cur:
+        cur.execute(sql, (system.id, _MAX_RUNS))
+        return [{"id": r[0], "label": r[1], "started_at": r[2], "ended_at": r[3]}
+                for r in cur.fetchall()]
+
+
+def fetch_run(system: System, run_id: int) -> Optional[Dict[str, Any]]:
+    sql = (f"SELECT id, label, started_at, ended_at FROM {_runs_table()} "
+           "WHERE system_id = %s AND id = %s")
+    with _connect() as conn, conn.cursor() as cur:
+        cur.execute(sql, (system.id, run_id))
+        row = cur.fetchone()
+    return {"id": row[0], "label": row[1], "started_at": row[2], "ended_at": row[3]} if row else None
+
+
 def fetch_history(system: System, sensor: Sensor, range_s: int,
-                  bucket_s: int) -> List[Dict[str, Any]]:
+                  bucket_s: int, run: Optional[Dict[str, Any]] = None) -> List[Dict[str, Any]]:
+    if run is None:
+        time_filter, time_params = "m.time > now() - make_interval(secs => %s) ", (range_s,)
+    else:
+        time_filter = "m.time >= %s AND m.time < %s "
+        time_params = (run["started_at"], run["ended_at"] or datetime.now(timezone.utc))
     sql = (
         f"SELECT time_bucket(make_interval(secs => %s), m.time) AS bucket, "
         "avg(m.value) FILTER (WHERE m.quality = 'good' AND m.value IS NOT NULL "
@@ -181,12 +224,12 @@ def fetch_history(system: System, sensor: Sensor, range_s: int,
         "OR m.unit IS DISTINCT FROM expected.unit) AS incompatible_count "
         f"FROM {_table()} AS m CROSS JOIN "
         "(SELECT %s::text AS instrument_id, %s::text AS unit) AS expected "
-        "WHERE m.time > now() - make_interval(secs => %s) "
+        f"WHERE {time_filter}"
         "AND m.system_id = %s AND m.sensor_id = %s "
         "GROUP BY 1 ORDER BY 1 LIMIT %s"
     )
     with _connect() as conn, conn.cursor() as cur:
-        cur.execute(sql, (bucket_s, sensor.instrument_id, sensor.unit, range_s,
+        cur.execute(sql, (bucket_s, sensor.instrument_id, sensor.unit, *time_params,
                           system.id, sensor.id, _MAX_HISTORY_POINTS))
         rows = cur.fetchall()
     points = [{
@@ -252,23 +295,47 @@ def system_latest(system_id: str) -> Dict[str, Any]:
         raise HTTPException(status_code=502, detail="lab data unavailable") from exc
 
 
+@router.get("/api/lab/systems/{system_id}/runs")
+def system_runs(system_id: str) -> Dict[str, Any]:
+    system = _system_or_404(system_id)
+    try:
+        runs = [_demo_run()] if demo_enabled() else fetch_runs(system)
+    except Exception as exc:  # noqa: BLE001 - never disclose connection details publicly
+        print(f"lab database error: {type(exc).__name__}: {exc}", file=sys.stderr)
+        raise HTTPException(status_code=502, detail="lab runs unavailable") from exc
+    return {"system_id": system.id, "runs": [_run_json(run) for run in runs], "demo": demo_enabled()}
+
+
 @router.get("/api/lab/systems/{system_id}/history")
-def system_history(system_id: str, sensor_id: str = Query(...),
-                   range: str = Query("1h")) -> Dict[str, Any]:  # noqa: A002
+def system_history(system_id: str, sensor_id: str = Query(...), range: str = Query("1h"),  # noqa: A002
+                   run_id: Optional[int] = Query(None, ge=1, le=2**63 - 1)) -> Dict[str, Any]:
     system = _system_or_404(system_id)
     sensor = _sensor_or_404(system, sensor_id)
     if range not in _RANGES:
         raise HTTPException(status_code=400, detail=f"range must be one of {', '.join(_RANGES)}")
-    range_s = _RANGES[range]
-    bucket_s = _bucket_seconds(range_s)
+    run = None
     try:
+        if run_id is not None:
+            demo_run = _demo_run() if demo_enabled() else None
+            run = demo_run if demo_run and demo_run["id"] == run_id else (
+                None if demo_enabled() else fetch_run(system, run_id))
+            if run is None:
+                raise HTTPException(status_code=404, detail="run not found")
+            end = run["ended_at"] or datetime.now(timezone.utc)
+            range_s = max(1, math.ceil((end - run["started_at"]).total_seconds()))
+        else:
+            range_s = _RANGES[range]
+        bucket_s = _bucket_seconds(range_s)
         points = (_demo_history(sensor, range_s, bucket_s) if demo_enabled()
-                  else fetch_history(system, sensor, range_s, bucket_s))
+                  else fetch_history(system, sensor, range_s, bucket_s, run))
+    except HTTPException:
+        raise
     except Exception as exc:  # noqa: BLE001 - never disclose connection details publicly
         print(f"lab database error: {type(exc).__name__}: {exc}", file=sys.stderr)
         raise HTTPException(status_code=502, detail="lab data unavailable") from exc
     return {
-        "system_id": system.id, "sensor_id": sensor.id, "range": range,
+        "system_id": system.id, "sensor_id": sensor.id,
+        "range": "run" if run else range, "run": _run_json(run) if run else None,
         "bucket_s": bucket_s, "unit": sensor.unit, "points": points, "demo": demo_enabled(),
     }
 

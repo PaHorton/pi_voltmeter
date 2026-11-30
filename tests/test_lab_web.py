@@ -301,3 +301,25 @@ def test_lab_database_errors_are_generic(monkeypatch):
     response = client.get("/api/lab/systems/demo-lab/latest")
     assert response.status_code == 502
     assert "secret" not in response.text
+
+
+def test_demo_runs_and_run_history_without_database(monkeypatch):
+    monkeypatch.setenv("DEMO_MODE", "true")
+    monkeypatch.setenv("LAB_MODE", "1")
+    runs = client.get("/api/lab/systems/demo-lab/runs").json()["runs"]
+    assert runs[0]["open"] and "notes" not in runs[0]
+    sensor = lab.CATALOG["demo-lab"].sensors[0].id
+    data = client.get(f"/api/lab/systems/demo-lab/history?sensor_id={sensor}&run_id=1").json()
+    assert data["range"] == "run" and data["run"]["id"] == 1
+    assert client.get(f"/api/lab/systems/demo-lab/history?sensor_id={sensor}&run_id=99").status_code == 404
+
+
+def test_run_history_uses_run_window(monkeypatch):
+    start = datetime(2026, 1, 1, tzinfo=timezone.utc)
+    run = {"id": 3, "label": "r", "started_at": start, "ended_at": start + timedelta(hours=1)}
+    cursor = FakeCursor([], ["x"])
+    monkeypatch.setattr(lab, "_connect", lambda: FakeConnection(cursor))
+    system = lab.CATALOG["demo-lab"]
+    lab.fetch_history(system, system.sensors[0], 3600, 12, run)
+    assert "m.time >= %s AND m.time < %s" in cursor.sql
+    assert start in cursor.params and run["ended_at"] in cursor.params
