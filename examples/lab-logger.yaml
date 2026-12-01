@@ -20,3 +20,12 @@ instruments:
       parity: O
       stopbits: 1
       timeout: 1.0
+  # Uncomment after verifying the endpoint and that the node reports mbar.
+  # - id: pfeiffer
+  #   type: pfeiffer-opcua
+  #   system_id: cryocooler
+  #   interval_s: 1
+  #   sensors: {1: pfeiffer-pressure}
+  #   options:
+  #     url: "opc.tcp://192.168.1.100:4840"
+  #     node_id: "ns=1;s=G1_pressure"

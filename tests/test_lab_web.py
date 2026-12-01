@@ -80,6 +80,7 @@ def test_live_catalog_is_opt_in_and_excludes_unused_voltage(monkeypatch):
     assert set(live) == {"cryocooler"}
     assert [(sensor.id, sensor.instrument_id, sensor.unit) for sensor in live["cryocooler"].sensors] == [
         ("pressure", "voltmeter", "Torr"),
+        ("pfeiffer-pressure", "pfeiffer", "Torr"),
         ("temperature-1", "lakeshore", "K"),
         ("temperature-2", "lakeshore", "K"),
         ("temperature-3", "lakeshore", "K"),
@@ -98,16 +99,20 @@ def test_live_catalog_routes_report_matching_and_mismatched_measurements(monkeyp
                "value", "unit", "quality", "conversion"]
     rows = [
         (now, "pressure", "voltmeter", 1.0, "V", 1.0, "V", "good", "Raw"),
+        (now, "pfeiffer-pressure", "pfeiffer", 0.001, "mbar", 0.00075006168, "Torr",
+         "good", "mbar_to_torr"),
         (now, "temperature-1", "lakeshore", 4.2, "K", 4.2, "K", "good", None),
     ]
     monkeypatch.setattr(lab, "_connect", lambda: FakeConnection(FakeCursor(rows, columns)))
 
     systems = client.get("/api/lab/systems").json()
     latest = client.get("/api/lab/systems/cryocooler/latest").json()
-    assert systems["systems"] == [{"id": "cryocooler", "label": "Cryocooler", "sensor_count": 4}]
+    assert systems["systems"] == [{"id": "cryocooler", "label": "Cryocooler", "sensor_count": 5}]
     sensors = {sensor["id"]: sensor for sensor in latest["sensors"]}
     assert sensors["pressure"]["state"] == "incompatible"
     assert sensors["pressure"]["value"] is None
+    assert sensors["pfeiffer-pressure"]["state"] == "online"
+    assert sensors["pfeiffer-pressure"]["value"] == pytest.approx(0.00075006168)
     assert sensors["temperature-1"]["state"] == "online"
     assert sensors["temperature-1"]["value"] == 4.2
     assert sensors["temperature-2"]["state"] == "unavailable"

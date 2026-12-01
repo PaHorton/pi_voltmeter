@@ -9,6 +9,11 @@ systems:
         instrument_id: voltmeter
         unit: Torr
         stale_after_s: 30
+      - id: pfeiffer-pressure
+        label: Pfeiffer Pressure
+        instrument_id: pfeiffer
+        unit: Torr
+        stale_after_s: 30
       - id: temperature-1
         label: Temperature 1
         instrument_id: lakeshore

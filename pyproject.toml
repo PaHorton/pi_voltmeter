@@ -13,6 +13,7 @@ dependencies = ["Pillow", "PyYAML"]
 pi = ["smbus2", "luma.oled", "gpiozero", "lgpio"]
 tigerdata = ["psycopg[binary]"]
 lakeshore = ["pyserial"]
+opcua = ["asyncua>=1.1,<3"]
 web = ["fastapi", "psycopg[binary]", "uvicorn"]
 dev = ["pytest", "httpx"]
 

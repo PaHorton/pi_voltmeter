@@ -49,7 +49,7 @@ def load_logger_config(path: Path) -> LoggerConfig:
         if item["id"] in seen:
             raise ValueError(f"duplicate instrument id: {item['id']}")
         seen.add(item["id"])
-        if item["type"] not in ("voltmeter", "lakeshore218"):
+        if item["type"] not in ("voltmeter", "lakeshore218", "pfeiffer-opcua"):
             raise ValueError(f"unknown plugin type: {item['type']}")
         interval = item["interval_s"]
         if (isinstance(interval, bool) or not isinstance(interval, (int, float))
@@ -58,7 +58,8 @@ def load_logger_config(path: Path) -> LoggerConfig:
         if not isinstance(item["sensors"], dict) or not item["sensors"]:
             raise ValueError("sensors must be a nonempty channel-to-ID mapping")
         for channel, sensor_id in item["sensors"].items():
-            allowed = (0, 1) if item["type"] == "voltmeter" else range(1, 9)
+            allowed = {"voltmeter": (0, 1), "lakeshore218": range(1, 9),
+                       "pfeiffer-opcua": (1,)}[item["type"]]
             if type(channel) is not int or channel not in allowed:
                 raise ValueError(f"invalid channel for {item['type']}: {channel}")
             validate_id(sensor_id, "sensor id")

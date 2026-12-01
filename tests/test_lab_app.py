@@ -55,7 +55,7 @@ systems:
     assert sink.closed
 
 
-def test_voltmeter_and_three_lakeshore_inputs_publish_together(tmp_path, monkeypatch):
+def test_voltmeter_lakeshore_and_pfeiffer_publish_together(tmp_path, monkeypatch):
     logger = tmp_path / "logger.yaml"
     logger.write_text("""\
 version: 1
@@ -73,6 +73,12 @@ instruments:
     interval_s: 5
     sensors: {1: stage1, 2: stage2, 3: stage3}
     options: {port: /dev/ttyUSB0, baudrate: 9600, bytesize: 7, parity: O, stopbits: 1, timeout: 1.0}
+  - id: pfeiffer
+    type: pfeiffer-opcua
+    system_id: cryo
+    interval_s: 1
+    sensors: {1: pfeiffer-pressure}
+    options: {url: "opc.tcp://localhost:4840", node_id: "ns=1;s=G1_pressure"}
 """)
     catalog = tmp_path / "catalog.yaml"
     catalog.write_text("""\
@@ -86,8 +92,10 @@ systems:
       - {id: stage1, label: Stage 1, instrument_id: lake, unit: K, stale_after_s: 30}
       - {id: stage2, label: Stage 2, instrument_id: lake, unit: K, stale_after_s: 30}
       - {id: stage3, label: Stage 3, instrument_id: lake, unit: K, stale_after_s: 30}
+      - {id: pfeiffer-pressure, label: Pfeiffer, instrument_id: pfeiffer, unit: Torr, stale_after_s: 30}
 """)
     ready = threading.Event()
+    pressure_ready = threading.Event()
     rows = []
     drivers = []
 
@@ -96,6 +104,8 @@ systems:
             rows.append(row)
             if row.sensor_id == "stage3":
                 ready.set()
+            if row.sensor_id == "pfeiffer-pressure":
+                pressure_ready.set()
 
         def close(self):
             pass
@@ -114,18 +124,37 @@ systems:
         def close(self):
             self.closed = True
 
+    class OpcClient:
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            pass
+
+        def get_node(self, node_id):
+            return self
+
+        def read_value(self):
+            return 0.001
+
     def run(app):
         app.step()
         assert ready.wait(2)
+        assert pressure_ready.wait(2)
 
     monkeypatch.setattr(lab_app, "LakeShore218", Driver)
+    real_plugin = lab_app.PfeifferPlugin
+    monkeypatch.setattr(lab_app, "PfeifferPlugin",
+                        lambda *args: real_plugin(*args, client_factory=lambda url: OpcClient()))
     monkeypatch.setattr(lab_app, "database_sink", lambda cfg: Sink())
     monkeypatch.setattr(lab_app.App, "run", run)
     monkeypatch.setattr(sys, "argv", ["lablogger", "--config", str(logger), "--catalog",
                                      str(catalog), "--home", str(tmp_path), "--sim"])
     lab_app.main()
-    assert {row.sensor_id for row in rows} == {"pressure", "voltage", "stage1", "stage2", "stage3"}
+    assert {row.sensor_id for row in rows} == {
+        "pressure", "voltage", "stage1", "stage2", "stage3", "pfeiffer-pressure"}
     assert [row.value for row in rows if row.instrument_id == "lake"] == [5.0, 6.0, 7.0]
+    assert [row.value for row in rows if row.instrument_id == "pfeiffer"] == pytest.approx([0.00075006168])
     assert len(drivers) == 1 and drivers[0].channels == [1, 2, 3] and drivers[0].closed
 
 

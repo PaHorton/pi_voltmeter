@@ -16,6 +16,7 @@ from .logger_config import load_logger_config, validate_catalog
 from .lakeshore218 import LakeShore218, SerialSettings
 from .lakeshore_plugin import LakeShorePlugin
 from .measurement_sink import MeasurementSink
+from .pfeiffer_plugin import PfeifferPlugin
 from .runtime import PluginRuntime, PluginSchedule
 from .voltmeter_plugin import VoltmeterPlugin
 
@@ -72,6 +73,17 @@ def lakeshore_schedule(instrument, logger_id):
     return PluginSchedule(instrument.id, plugin, instrument.interval_s)
 
 
+def pfeiffer_schedule(instrument, logger_id):
+    options = instrument.options
+    if set(options) != {"url", "node_id"}:
+        raise ValueError("Pfeiffer options require url and node_id")
+    if set(instrument.sensors) != {1}:
+        raise ValueError("Pfeiffer requires pressure channel 1")
+    plugin = PfeifferPlugin(options["url"], options["node_id"], logger_id,
+                            instrument.system_id, instrument.id, instrument.sensors[1])
+    return PluginSchedule(instrument.id, plugin, instrument.interval_s)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Lab measurement logger")
     parser.add_argument("--config", type=Path, required=True, help="logger configuration YAML")
@@ -94,6 +106,8 @@ def main() -> None:
             raise ValueError("one OLED voltmeter plugin is supported per logger")
         schedules = [lakeshore_schedule(instrument, logger.logger_id)
                      for instrument in logger.instruments if instrument.type == "lakeshore218"]
+        schedules.extend(pfeiffer_schedule(instrument, logger.logger_id)
+                         for instrument in logger.instruments if instrument.type == "pfeiffer-opcua")
         if voltmeters and (voltmeters[0].options or set(voltmeters[0].sensors) != {0, 1}):
             raise ValueError("voltmeter requires channels 0 and 1 and empty options")
         sink = database_sink(config.database)

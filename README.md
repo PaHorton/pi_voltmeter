@@ -112,8 +112,8 @@ existing rows are migrated or modified.
   a validated public sensor catalog example is in `examples/lab-catalog.yaml`.
 - A separate logger/plugin configuration example is in `examples/lab-logger.yaml`.
   The new command is `lablogger --config <logger.yaml> --catalog <catalog.yaml> --home ~/voltmeter --sim`.
-  `--sim` simulates the ADS1115 only. A configured Lake Shore entry still opens a real serial
-  port; remove that entry from a test config unless the instrument is connected.
+  `--sim` simulates the ADS1115 only. Configured Lake Shore and Pfeiffer entries still connect
+  to real instruments; remove them from a test config unless the instruments are connected.
 - For the example voltmeter mapping, copy `examples/lab-settings.json` to
   `~/voltmeter/settings.json` and ensure the `pressure_torr` formula exists in
   `~/voltmeter/formulas/`; otherwise the public dashboard will correctly flag the `Torr` sensor
@@ -135,9 +135,8 @@ existing rows are migrated or modified.
   and readings, so publish only systems and sensors intended for public access.
 - The lab dashboard uses the neo-brutalist theme by default; with `LAB_MODE=1`, `/neo` is an
   additional lab entry point. The legacy `/neo` remains unchanged when lab mode is off.
-  The live catalog exposes pressure
-  and the three temperatures, not the unused channel 1 voltage. This does not change logging
-  on the Pi or delete stored measurements.
+  The live catalog exposes both pressure sensors and the three temperatures, not the unused
+  channel 1 voltage. This does not change logging on the Pi or delete stored measurements.
 - For a Model 218 over RS-232, install `pip install '.[pi,tigerdata,lakeshore]'` on the Pi.
   Configure `port`, `baudrate`, `bytesize`, `parity`, `stopbits`, and `timeout` in the
   Lake Shore instrument's `options`. Use the actual serial device and instrument baud rate;
@@ -153,3 +152,17 @@ existing rows are migrated or modified.
   the instrument display and validate the Pi's adapter, permissions, and stable port before
   deployment. The Lake Shore library does not officially list Model 218 support; this
   implementation uses the optional `pyserial` dependency.
+- **Pfeiffer OPC UA:** install `pip install '.[opcua]'` in the Pi's lab logger
+  environment. Add the commented `pfeiffer` instrument from
+  `examples/lab-logger.yaml` to the Pi's active logger configuration and use the
+  tested server URL and node ID. The Pi's catalog and the live web catalog must
+  both contain the matching `pfeiffer-pressure` sensor. Restart `lablogger` after
+  updating the Pi source, dependency, logger configuration and catalog.
+  The plugin expects the node to report **mbar**; verify the gauge's configured
+  unit against its display before enabling it. It stores native mbar and converts
+  the value to Torr (`mbar * 0.75006168`) for the database and dashboard. Gauge
+  overflow values above `1e30`, non-finite or negative values are marked invalid.
+  OPC UA connection failures are logged and retried independently of the other
+  instruments. The existing analog pressure sensor remains unchanged.
+  This plugin uses an unsecured OPC UA connection like the test script; keep it
+  on a trusted network. `--sim` does not simulate the Pfeiffer gauge.

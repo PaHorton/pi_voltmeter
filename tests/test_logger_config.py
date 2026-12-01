@@ -45,3 +45,23 @@ instruments:
 """)
     with pytest.raises(ValueError, match="duplicate sensor"):
         load_logger_config(path)
+
+
+def test_pfeiffer_config_matches_cryocooler_catalog(tmp_path):
+    path = tmp_path / "logger.yaml"
+    path.write_text("""\
+version: 1
+logger_id: pi
+instruments:
+  - id: pfeiffer
+    type: pfeiffer-opcua
+    system_id: cryocooler
+    interval_s: 1
+    sensors: {1: pfeiffer-pressure}
+    options: {url: "opc.tcp://localhost:4840", node_id: "ns=1;s=G1_pressure"}
+""")
+    config = load_logger_config(path)
+    system = System("cryocooler", "Cryocooler",
+                    (Sensor("pfeiffer-pressure", "Pfeiffer Pressure", "pfeiffer", "Torr", 30),))
+    validate_catalog(config, {"cryocooler": system})
+    assert config.instruments[0].sensors == {1: "pfeiffer-pressure"}
