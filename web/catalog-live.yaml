@@ -10,17 +10,17 @@ systems:
         unit: Torr
         stale_after_s: 30
       - id: temperature-1
-        label: Temperature 1
+        label: Stage 1
         instrument_id: lakeshore
         unit: K
         stale_after_s: 30
       - id: temperature-2
-        label: Temperature 2
+        label: Stage 2
         instrument_id: lakeshore
         unit: K
         stale_after_s: 30
       - id: temperature-3
-        label: Temperature 3
+        label: Stage 3
         instrument_id: lakeshore
         unit: K
         stale_after_s: 30

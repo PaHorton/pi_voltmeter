@@ -1,0 +1,1340 @@
+Connecting to opc.tcp://192.168.1.100:4840 ...
+Connected successfully!
+
+Browsing node tree from 'i=85' ...
+============================================================
+[OBJ] Objects (NodeId: i=85)
+  [OBJ] Locations (NodeId: i=31915)
+  [OBJ] Server (NodeId: i=2253)
+    [VAR] ServerArray = ['urn:pvviewer:NodeOPCUA-Server'] (list)
+          NodeId: i=2254
+    [VAR] NamespaceArray = ['http://opcfoundation.org/UA/', 'urn:pvviewer:NodeOPCUA-Server'] (list)
+          NodeId: i=2255
+    [VAR] UrisVersion = 0 (int)
+          NodeId: i=15004
+    [VAR] ServerStatus = ServerStatusDataType(StartTime=datetime.datetime(2026, 11, 20, 20, 56, 36, 291000, tzinfo=datetime.timezone.utc), CurrentTime=datetime.datetime(2026, 12, 1, 22, 23, 8, 393000, tzinfo=datetime.timezone.utc), State=<ServerState.Running: 0>, BuildInfo=BuildInfo(ProductUri='NodeOPCUA-Server', ManufacturerName='NodeOPCUA : MIT Licence ( see http://node-opcua.github.io/)', ProductName='HiCubeNeo OPC UA Server', SoftwareVersion='2.156.0', BuildNumber='1', BuildDate=datetime.datetime(2023, 12, 10, 0, 0, tzinfo=datetime.timezone.utc)), SecondsTillShutdown=0, ShutdownReason=LocalizedText(Locale=None, Text=None)) (ServerStatusDataType)
+          NodeId: i=2256
+      [VAR] StartTime = 2026-11-20 20:56:36.291000+00:00 (datetime)
+            NodeId: i=2257
+      [VAR] CurrentTime = 2026-12-01 22:23:08.464000+00:00 (datetime)
+            NodeId: i=2258
+      [VAR] State = 0 (int)
+            NodeId: i=2259
+      [VAR] BuildInfo = BuildInfo(ProductUri='NodeOPCUA-Server', ManufacturerName='NodeOPCUA : MIT Licence ( see http://node-opcua.github.io/)', ProductName='HiCubeNeo OPC UA Server', SoftwareVersion='2.156.0', BuildNumber='1', BuildDate=datetime.datetime(2023, 12, 10, 0, 0, tzinfo=datetime.timezone.utc)) (BuildInfo)
+            NodeId: i=2260
+        [VAR] ProductUri = NodeOPCUA-Server (str)
+              NodeId: i=2262
+        [VAR] ManufacturerName = NodeOPCUA : MIT Licence ( see http://node-opcua.github.io/) (str)
+              NodeId: i=2263
+        [VAR] ProductName = HiCubeNeo OPC UA Server (str)
+              NodeId: i=2261
+        [VAR] SoftwareVersion = 2.156.0 (str)
+              NodeId: i=2264
+        [VAR] BuildNumber = 1 (str)
+              NodeId: i=2265
+        [VAR] BuildDate = 2023-12-10 00:00:00+00:00 (datetime)
+              NodeId: i=2266
+      [VAR] SecondsTillShutdown = 0 (int)
+            NodeId: i=2992
+      [VAR] ShutdownReason = LocalizedText(Locale=None, Text=None) (LocalizedText)
+            NodeId: i=2993
+    [VAR] ServiceLevel = 255 (int)
+          NodeId: i=2267
+    [VAR] Auditing = False (bool)
+          NodeId: i=2994
+    [VAR] EstimatedReturnTime = 1601-01-01 00:00:00+00:00 (datetime)
+          NodeId: i=12885
+    [VAR] LocalTime = TimeZoneDataType(Offset=0, DaylightSavingInOffset=False) (TimeZoneDataType)
+          NodeId: i=17634
+    [OBJ] ServerCapabilities (NodeId: i=2268)
+      [VAR] ServerProfileArray = ['http://opcfoundation.org/UA-Profile/Server/Standard', 'http://opcfoundation.org/UA-Profile/Server/DataAccess', 'http://opcfoundation.org/UA-Profile/Server/Events', 'http://opcfoundation.org/UA-Profile/Client/HistoricalAccess', 'http://opcfoundation.org/UA-Profile/Server/Methods', 'http://opcfoundation.org/UA-Profile/Server/StandardEventSubscription', 'http://opcfoundation.org/UA-Profile/Transport/uatcp-uasc-uabinary', 'http://opcfoundation.org/UA-Profile/Server/FileAccess', 'http://opcfoundation.org/UA-Profile/Server/StateMachine'] (list)
+            NodeId: i=2269
+      [VAR] LocaleIdArray = ['en-EN', 'fr-FR'] (list)
+            NodeId: i=2271
+      [VAR] MinSupportedSampleRate = 100.0 (float)
+            NodeId: i=2272
+      [VAR] MaxBrowseContinuationPoints = 0 (int)
+            NodeId: i=2735
+      [VAR] MaxQueryContinuationPoints = 0 (int)
+            NodeId: i=2736
+      [VAR] MaxHistoryContinuationPoints = 0 (int)
+            NodeId: i=2737
+      [VAR] SoftwareCertificates = [] (list)
+            NodeId: i=3704
+      [VAR] MaxArrayLength = 1048576 (int)
+            NodeId: i=11702
+      [VAR] MaxStringLength = 16777216 (int)
+            NodeId: i=11703
+      [VAR] MaxByteStringLength = 16777216 (int)
+            NodeId: i=12911
+      [OBJ] OperationLimits (NodeId: i=11704)
+        [VAR] MaxNodesPerRead = 0 (int)
+              NodeId: i=11705
+        [VAR] MaxNodesPerHistoryReadData = 0 (int)
+              NodeId: i=12165
+        [VAR] MaxNodesPerHistoryReadEvents = 0 (int)
+              NodeId: i=12166
+        [VAR] MaxNodesPerWrite = 0 (int)
+              NodeId: i=11707
+        [VAR] MaxNodesPerHistoryUpdateData = 0 (int)
+              NodeId: i=12167
+        [VAR] MaxNodesPerHistoryUpdateEvents = 0 (int)
+              NodeId: i=12168
+        [VAR] MaxNodesPerMethodCall = 0 (int)
+              NodeId: i=11709
+        [VAR] MaxNodesPerBrowse = 0 (int)
+              NodeId: i=11710
+        [VAR] MaxNodesPerRegisterNodes = 0 (int)
+              NodeId: i=11711
+        [VAR] MaxNodesPerTranslateBrowsePathsToNodeIds = 0 (int)
+              NodeId: i=11712
+        [VAR] MaxNodesPerNodeManagement = 0 (int)
+              NodeId: i=11713
+        [VAR] MaxMonitoredItemsPerCall = 0 (int)
+              NodeId: i=11714
+      [OBJ] ModellingRules (NodeId: i=2996)
+      [OBJ] AggregateFunctions (NodeId: i=2997)
+      [OBJ] RoleSet (NodeId: i=15606)
+      [VAR] MaxSessions = 10 (int)
+            NodeId: i=24095
+      [VAR] MaxSubscriptions = 100 (int)
+            NodeId: i=24096
+      [VAR] MaxMonitoredItems = 1000000 (int)
+            NodeId: i=24097
+      [VAR] MaxSubscriptionsPerSession = 10 (int)
+            NodeId: i=24098
+      [VAR] MaxMonitoredItemsPerSubscription = 100000 (int)
+            NodeId: i=24104
+      [VAR] MaxSelectClauseParameters = 100 (int)
+            NodeId: i=24099
+      [VAR] MaxWhereClauseParameters = 100 (int)
+            NodeId: i=24100
+      [VAR] MaxMonitoredItemsQueueSize = 60000 (int)
+            NodeId: i=31916
+      [VAR] ConformanceUnits = [] (list)
+            NodeId: i=24101
+      [OBJ] HistoryServerCapabilities (NodeId: i=11192)
+        [VAR] AccessHistoryDataCapability = False (bool)
+              NodeId: i=11193
+        [VAR] AccessHistoryEventsCapability = False (bool)
+              NodeId: i=11242
+        [VAR] MaxReturnDataValues = 0 (int)
+              NodeId: i=11273
+        [VAR] MaxReturnEventValues = 0 (int)
+              NodeId: i=11274
+        [VAR] InsertDataCapability = False (bool)
+              NodeId: i=11196
+        [VAR] ReplaceDataCapability = False (bool)
+              NodeId: i=11197
+        [VAR] UpdateDataCapability = False (bool)
+              NodeId: i=11198
+        [VAR] DeleteRawCapability = False (bool)
+              NodeId: i=11199
+        [VAR] DeleteAtTimeCapability = False (bool)
+              NodeId: i=11200
+        [VAR] InsertEventCapability = False (bool)
+              NodeId: i=11281
+        [VAR] ReplaceEventCapability = False (bool)
+              NodeId: i=11282
+        [VAR] UpdateEventCapability = False (bool)
+              NodeId: i=11283
+        [VAR] DeleteEventCapability = False (bool)
+              NodeId: i=11502
+        [VAR] InsertAnnotationCapability = False (bool)
+              NodeId: i=11275
+        [OBJ] AggregateFunctions (NodeId: i=11201)
+        [VAR] ServerTimestampSupported = False (bool)
+              NodeId: i=19091
+    [OBJ] ServerDiagnostics (NodeId: i=2274)
+      [VAR] ServerDiagnosticsSummary = ServerDiagnosticsSummaryDataType(ServerViewCount=0, CurrentSessionCount=1, CumulatedSessionCount=3, SecurityRejectedSessionCount=0, RejectedSessionCount=0, SessionTimeoutCount=0, SessionAbortCount=0, CurrentSubscriptionCount=0, CumulatedSubscriptionCount=0, PublishingIntervalCount=0, SecurityRejectedRequestsCount=0, RejectedRequestsCount=0) (ServerDiagnosticsSummaryDataType)
+            NodeId: i=2275
+        [VAR] ServerViewCount = 0 (int)
+              NodeId: i=2276
+        [VAR] CurrentSessionCount = 1 (int)
+              NodeId: i=2277
+        [VAR] CumulatedSessionCount = 3 (int)
+              NodeId: i=2278
+        [VAR] SecurityRejectedSessionCount = 0 (int)
+              NodeId: i=2279
+        [VAR] RejectedSessionCount = 0 (int)
+              NodeId: i=3705
+        [VAR] SessionTimeoutCount = 0 (int)
+              NodeId: i=2281
+        [VAR] SessionAbortCount = 0 (int)
+              NodeId: i=2282
+        [VAR] PublishingIntervalCount = 0 (int)
+              NodeId: i=2284
+        [VAR] CurrentSubscriptionCount = 0 (int)
+              NodeId: i=2285
+        [VAR] CumulatedSubscriptionCount = 0 (int)
+              NodeId: i=2286
+        [VAR] SecurityRejectedRequestsCount = 0 (int)
+              NodeId: i=2287
+        [VAR] RejectedRequestsCount = 0 (int)
+              NodeId: i=2288
+      [VAR] SubscriptionDiagnosticsArray = [] (list)
+            NodeId: i=2290
+      [OBJ] SessionsDiagnosticsSummary (NodeId: i=3706)
+        [VAR] SessionDiagnosticsArray = [SessionDiagnosticsDataType(SessionId=NodeId(Identifier=UUID('a3a0f26a-e0cf-3347-bc3a-fe45f44deafc'), NamespaceIndex=1, NodeIdType=<NodeIdType.Guid: 4>), SessionName='Pure Python Async Client Session1', ClientDescription=ApplicationDescription(ApplicationUri='urn:example.org:FreeOpcUa:opcua-asyncio', ProductUri='urn:freeopcua.github.io:client', ApplicationName=LocalizedText(Locale=None, Text='Pure Python Async Client'), ApplicationType=<ApplicationType.Client: 1>, GatewayServerUri=None, DiscoveryProfileUri=None, DiscoveryUrls=[]), ServerUri='', EndpointUrl='', LocaleIds=[], ActualSessionTimeout=3000000.0, MaxResponseMessageSize=0, ClientConnectionTime=datetime.datetime(2026, 12, 1, 22, 23, 8, 53000, tzinfo=datetime.timezone.utc), ClientLastContactTime=datetime.datetime(2026, 12, 1, 22, 23, 9, 847000, tzinfo=datetime.timezone.utc), CurrentSubscriptionsCount=0, CurrentMonitoredItemsCount=0, CurrentPublishRequestsInQueue=0, TotalRequestCount=ServiceCounterDataType(TotalCount=360, ErrorCount=0), UnauthorizedRequestCount=0, ReadCount=ServiceCounterDataType(TotalCount=268, ErrorCount=0), HistoryReadCount=ServiceCounterDataType(TotalCount=0, ErrorCount=0), WriteCount=ServiceCounterDataType(TotalCount=0, ErrorCount=0), HistoryUpdateCount=ServiceCounterDataType(TotalCount=0, ErrorCount=0), CallCount=ServiceCounterDataType(TotalCount=0, ErrorCount=0), CreateMonitoredItemsCount=ServiceCounterDataType(TotalCount=0, ErrorCount=0), ModifyMonitoredItemsCount=ServiceCounterDataType(TotalCount=0, ErrorCount=0), SetMonitoringModeCount=ServiceCounterDataType(TotalCount=0, ErrorCount=0), SetTriggeringCount=ServiceCounterDataType(TotalCount=0, ErrorCount=0), DeleteMonitoredItemsCount=ServiceCounterDataType(TotalCount=0, ErrorCount=0), CreateSubscriptionCount=ServiceCounterDataType(TotalCount=0, ErrorCount=0), ModifySubscriptionCount=ServiceCounterDataType(TotalCount=0, ErrorCount=0), SetPublishingModeCount=ServiceCounterDataType(TotalCount=0, ErrorCount=0), PublishCount=ServiceCounterDataType(TotalCount=0, ErrorCount=0), RepublishCount=ServiceCounterDataType(TotalCount=0, ErrorCount=0), TransferSubscriptionsCount=ServiceCounterDataType(TotalCount=0, ErrorCount=0), DeleteSubscriptionsCount=ServiceCounterDataType(TotalCount=0, ErrorCount=0), AddNodesCount=ServiceCounterDataType(TotalCount=0, ErrorCount=0), AddReferencesCount=ServiceCounterDataType(TotalCount=0, ErrorCount=0), DeleteNodesCount=ServiceCounterDataType(TotalCount=0, ErrorCount=0), DeleteReferencesCount=ServiceCounterDataType(TotalCount=0, ErrorCount=0), BrowseCount=ServiceCounterDataType(TotalCount=92, ErrorCount=0), BrowseNextCount=ServiceCounterDataType(TotalCount=0, ErrorCount=0), TranslateBrowsePathsToNodeIdsCount=ServiceCounterDataType(TotalCount=0, ErrorCount=0), QueryFirstCount=ServiceCounterDataType(TotalCount=0, ErrorCount=0), QueryNextCount=ServiceCounterDataType(TotalCount=0, ErrorCount=0), RegisterNodesCount=ServiceCounterDataType(TotalCount=0, ErrorCount=0), UnregisterNodesCount=ServiceCounterDataType(TotalCount=0, ErrorCount=0))] (list)
+              NodeId: i=3707
+          [VAR] ns=1;g=A3A0F26A-E0CF-3347-BC3A-FE45F44DEAFC = SessionDiagnosticsDataType(SessionId=NodeId(Identifier=UUID('a3a0f26a-e0cf-3347-bc3a-fe45f44deafc'), NamespaceIndex=1, NodeIdType=<NodeIdType.Guid: 4>), SessionName='Pure Python Async Client Session1', ClientDescription=ApplicationDescription(ApplicationUri='urn:example.org:FreeOpcUa:opcua-asyncio', ProductUri='urn:freeopcua.github.io:client', ApplicationName=LocalizedText(Locale=None, Text='Pure Python Async Client'), ApplicationType=<ApplicationType.Client: 1>, GatewayServerUri=None, DiscoveryProfileUri=None, DiscoveryUrls=[]), ServerUri='', EndpointUrl='', LocaleIds=[], ActualSessionTimeout=3000000.0, MaxResponseMessageSize=0, ClientConnectionTime=datetime.datetime(2026, 12, 1, 22, 23, 8, 53000, tzinfo=datetime.timezone.utc), ClientLastContactTime=datetime.datetime(2026, 12, 1, 22, 23, 9, 847000, tzinfo=datetime.timezone.utc), CurrentSubscriptionsCount=0, CurrentMonitoredItemsCount=0, CurrentPublishRequestsInQueue=0, TotalRequestCount=ServiceCounterDataType(TotalCount=364, ErrorCount=0), UnauthorizedRequestCount=0, ReadCount=ServiceCounterDataType(TotalCount=270, ErrorCount=0), HistoryReadCount=ServiceCounterDataType(TotalCount=0, ErrorCount=0), WriteCount=ServiceCounterDataType(TotalCount=0, ErrorCount=0), HistoryUpdateCount=ServiceCounterDataType(TotalCount=0, ErrorCount=0), CallCount=ServiceCounterDataType(TotalCount=0, ErrorCount=0), CreateMonitoredItemsCount=ServiceCounterDataType(TotalCount=0, ErrorCount=0), ModifyMonitoredItemsCount=ServiceCounterDataType(TotalCount=0, ErrorCount=0), SetMonitoringModeCount=ServiceCounterDataType(TotalCount=0, ErrorCount=0), SetTriggeringCount=ServiceCounterDataType(TotalCount=0, ErrorCount=0), DeleteMonitoredItemsCount=ServiceCounterDataType(TotalCount=0, ErrorCount=0), CreateSubscriptionCount=ServiceCounterDataType(TotalCount=0, ErrorCount=0), ModifySubscriptionCount=ServiceCounterDataType(TotalCount=0, ErrorCount=0), SetPublishingModeCount=ServiceCounterDataType(TotalCount=0, ErrorCount=0), PublishCount=ServiceCounterDataType(TotalCount=0, ErrorCount=0), RepublishCount=ServiceCounterDataType(TotalCount=0, ErrorCount=0), TransferSubscriptionsCount=ServiceCounterDataType(TotalCount=0, ErrorCount=0), DeleteSubscriptionsCount=ServiceCounterDataType(TotalCount=0, ErrorCount=0), AddNodesCount=ServiceCounterDataType(TotalCount=0, ErrorCount=0), AddReferencesCount=ServiceCounterDataType(TotalCount=0, ErrorCount=0), DeleteNodesCount=ServiceCounterDataType(TotalCount=0, ErrorCount=0), DeleteReferencesCount=ServiceCounterDataType(TotalCount=0, ErrorCount=0), BrowseCount=ServiceCounterDataType(TotalCount=93, ErrorCount=0), BrowseNextCount=ServiceCounterDataType(TotalCount=0, ErrorCount=0), TranslateBrowsePathsToNodeIdsCount=ServiceCounterDataType(TotalCount=0, ErrorCount=0), QueryFirstCount=ServiceCounterDataType(TotalCount=0, ErrorCount=0), QueryNextCount=ServiceCounterDataType(TotalCount=0, ErrorCount=0), RegisterNodesCount=ServiceCounterDataType(TotalCount=0, ErrorCount=0), UnregisterNodesCount=ServiceCounterDataType(TotalCount=0, ErrorCount=0)) (SessionDiagnosticsDataType)
+                NodeId: ns=1;i=1267
+            [VAR] SessionId = NodeId(Identifier=UUID('a3a0f26a-e0cf-3347-bc3a-fe45f44deafc'), NamespaceIndex=1, NodeIdType=<NodeIdType.Guid: 4>) (NodeId)
+                  NodeId: ns=1;i=1268
+            [VAR] SessionName = Pure Python Async Client Session1 (str)
+                  NodeId: ns=1;i=1269
+            [VAR] ClientDescription = ApplicationDescription(ApplicationUri='urn:example.org:FreeOpcUa:opcua-asyncio', ProductUri='urn:freeopcua.github.io:client', ApplicationName=LocalizedText(Locale=None, Text='Pure Python Async Client'), ApplicationType=<ApplicationType.Client: 1>, GatewayServerUri=None, DiscoveryProfileUri=None, DiscoveryUrls=[]) (ApplicationDescription)
+                  NodeId: ns=1;i=1270
+            [VAR] ServerUri =  (str)
+                  NodeId: ns=1;i=1271
+            [VAR] EndpointUrl =  (str)
+                  NodeId: ns=1;i=1272
+            [VAR] LocaleIds = [] (list)
+                  NodeId: ns=1;i=1273
+            [VAR] ActualSessionTimeout = 3000000.0 (float)
+                  NodeId: ns=1;i=1274
+            [VAR] MaxResponseMessageSize = 0 (int)
+                  NodeId: ns=1;i=1275
+            [VAR] ClientConnectionTime = 2026-12-01 22:23:08.053000+00:00 (datetime)
+                  NodeId: ns=1;i=1276
+            [VAR] ClientLastContactTime = 2026-12-01 22:23:09.847000+00:00 (datetime)
+                  NodeId: ns=1;i=1277
+            [VAR] CurrentSubscriptionsCount = 0 (int)
+                  NodeId: ns=1;i=1278
+            [VAR] CurrentMonitoredItemsCount = 0 (int)
+                  NodeId: ns=1;i=1279
+            [VAR] CurrentPublishRequestsInQueue = 0 (int)
+                  NodeId: ns=1;i=1280
+            [VAR] TotalRequestCount = ServiceCounterDataType(TotalCount=420, ErrorCount=0) (ServiceCounterDataType)
+                  NodeId: ns=1;i=1281
+            [VAR] UnauthorizedRequestCount = 0 (int)
+                  NodeId: ns=1;i=1282
+            [VAR] ReadCount = ServiceCounterDataType(TotalCount=318, ErrorCount=0) (ServiceCounterDataType)
+                  NodeId: ns=1;i=1283
+            [VAR] HistoryReadCount = ServiceCounterDataType(TotalCount=0, ErrorCount=0) (ServiceCounterDataType)
+                  NodeId: ns=1;i=1284
+            [VAR] WriteCount = ServiceCounterDataType(TotalCount=0, ErrorCount=0) (ServiceCounterDataType)
+                  NodeId: ns=1;i=1285
+            [VAR] HistoryUpdateCount = ServiceCounterDataType(TotalCount=0, ErrorCount=0) (ServiceCounterDataType)
+                  NodeId: ns=1;i=1286
+            [VAR] CallCount = ServiceCounterDataType(TotalCount=0, ErrorCount=0) (ServiceCounterDataType)
+                  NodeId: ns=1;i=1287
+            [VAR] CreateMonitoredItemsCount = ServiceCounterDataType(TotalCount=0, ErrorCount=0) (ServiceCounterDataType)
+                  NodeId: ns=1;i=1288
+            [VAR] ModifyMonitoredItemsCount = ServiceCounterDataType(TotalCount=0, ErrorCount=0) (ServiceCounterDataType)
+                  NodeId: ns=1;i=1289
+            [VAR] SetMonitoringModeCount = ServiceCounterDataType(TotalCount=0, ErrorCount=0) (ServiceCounterDataType)
+                  NodeId: ns=1;i=1290
+            [VAR] SetTriggeringCount = ServiceCounterDataType(TotalCount=0, ErrorCount=0) (ServiceCounterDataType)
+                  NodeId: ns=1;i=1291
+            [VAR] DeleteMonitoredItemsCount = ServiceCounterDataType(TotalCount=0, ErrorCount=0) (ServiceCounterDataType)
+                  NodeId: ns=1;i=1292
+            [VAR] CreateSubscriptionCount = ServiceCounterDataType(TotalCount=0, ErrorCount=0) (ServiceCounterDataType)
+                  NodeId: ns=1;i=1293
+            [VAR] ModifySubscriptionCount = ServiceCounterDataType(TotalCount=0, ErrorCount=0) (ServiceCounterDataType)
+                  NodeId: ns=1;i=1294
+            [VAR] SetPublishingModeCount = ServiceCounterDataType(TotalCount=0, ErrorCount=0) (ServiceCounterDataType)
+                  NodeId: ns=1;i=1295
+            [VAR] PublishCount = ServiceCounterDataType(TotalCount=0, ErrorCount=0) (ServiceCounterDataType)
+                  NodeId: ns=1;i=1296
+            [VAR] RepublishCount = ServiceCounterDataType(TotalCount=0, ErrorCount=0) (ServiceCounterDataType)
+                  NodeId: ns=1;i=1297
+            [VAR] TransferSubscriptionsCount = ServiceCounterDataType(TotalCount=0, ErrorCount=0) (ServiceCounterDataType)
+                  NodeId: ns=1;i=1298
+            [VAR] DeleteSubscriptionsCount = ServiceCounterDataType(TotalCount=0, ErrorCount=0) (ServiceCounterDataType)
+                  NodeId: ns=1;i=1299
+            [VAR] AddNodesCount = ServiceCounterDataType(TotalCount=0, ErrorCount=0) (ServiceCounterDataType)
+                  NodeId: ns=1;i=1300
+            [VAR] AddReferencesCount = ServiceCounterDataType(TotalCount=0, ErrorCount=0) (ServiceCounterDataType)
+                  NodeId: ns=1;i=1301
+            [VAR] DeleteNodesCount = ServiceCounterDataType(TotalCount=0, ErrorCount=0) (ServiceCounterDataType)
+                  NodeId: ns=1;i=1302
+            [VAR] DeleteReferencesCount = ServiceCounterDataType(TotalCount=0, ErrorCount=0) (ServiceCounterDataType)
+                  NodeId: ns=1;i=1303
+            [VAR] BrowseCount = ServiceCounterDataType(TotalCount=130, ErrorCount=0) (ServiceCounterDataType)
+                  NodeId: ns=1;i=1304
+            [VAR] BrowseNextCount = ServiceCounterDataType(TotalCount=0, ErrorCount=0) (ServiceCounterDataType)
+                  NodeId: ns=1;i=1305
+            [VAR] TranslateBrowsePathsToNodeIdsCount = ServiceCounterDataType(TotalCount=0, ErrorCount=0) (ServiceCounterDataType)
+                  NodeId: ns=1;i=1306
+            [VAR] QueryFirstCount = ServiceCounterDataType(TotalCount=0, ErrorCount=0) (ServiceCounterDataType)
+                  NodeId: ns=1;i=1307
+            [VAR] QueryNextCount = ServiceCounterDataType(TotalCount=0, ErrorCount=0) (ServiceCounterDataType)
+                  NodeId: ns=1;i=1308
+            [VAR] RegisterNodesCount = ServiceCounterDataType(TotalCount=0, ErrorCount=0) (ServiceCounterDataType)
+                  NodeId: ns=1;i=1309
+            [VAR] UnregisterNodesCount = ServiceCounterDataType(TotalCount=0, ErrorCount=0) (ServiceCounterDataType)
+                  NodeId: ns=1;i=1310
+        [OBJ] Pure Python Async Client Session1 (NodeId: ns=1;g=a3a0f26a-e0cf-3347-bc3a-fe45f44deafc)
+          [VAR] SessionDiagnostics = SessionDiagnosticsDataType(SessionId=NodeId(Identifier=UUID('a3a0f26a-e0cf-3347-bc3a-fe45f44deafc'), NamespaceIndex=1, NodeIdType=<NodeIdType.Guid: 4>), SessionName='Pure Python Async Client Session1', ClientDescription=ApplicationDescription(ApplicationUri='urn:example.org:FreeOpcUa:opcua-asyncio', ProductUri='urn:freeopcua.github.io:client', ApplicationName=LocalizedText(Locale=None, Text='Pure Python Async Client'), ApplicationType=<ApplicationType.Client: 1>, GatewayServerUri=None, DiscoveryProfileUri=None, DiscoveryUrls=[]), ServerUri='', EndpointUrl='', LocaleIds=[], ActualSessionTimeout=3000000.0, MaxResponseMessageSize=0, ClientConnectionTime=datetime.datetime(2026, 12, 1, 22, 23, 8, 53000, tzinfo=datetime.timezone.utc), ClientLastContactTime=datetime.datetime(2026, 12, 1, 22, 23, 10, 603000, tzinfo=datetime.timezone.utc), CurrentSubscriptionsCount=0, CurrentMonitoredItemsCount=0, CurrentPublishRequestsInQueue=0, TotalRequestCount=ServiceCounterDataType(TotalCount=544, ErrorCount=0), UnauthorizedRequestCount=0, ReadCount=ServiceCounterDataType(TotalCount=405, ErrorCount=0), HistoryReadCount=ServiceCounterDataType(TotalCount=0, ErrorCount=0), WriteCount=ServiceCounterDataType(TotalCount=0, ErrorCount=0), HistoryUpdateCount=ServiceCounterDataType(TotalCount=0, ErrorCount=0), CallCount=ServiceCounterDataType(TotalCount=0, ErrorCount=0), CreateMonitoredItemsCount=ServiceCounterDataType(TotalCount=0, ErrorCount=0), ModifyMonitoredItemsCount=ServiceCounterDataType(TotalCount=0, ErrorCount=0), SetMonitoringModeCount=ServiceCounterDataType(TotalCount=0, ErrorCount=0), SetTriggeringCount=ServiceCounterDataType(TotalCount=0, ErrorCount=0), DeleteMonitoredItemsCount=ServiceCounterDataType(TotalCount=0, ErrorCount=0), CreateSubscriptionCount=ServiceCounterDataType(TotalCount=0, ErrorCount=0), ModifySubscriptionCount=ServiceCounterDataType(TotalCount=0, ErrorCount=0), SetPublishingModeCount=ServiceCounterDataType(TotalCount=0, ErrorCount=0), PublishCount=ServiceCounterDataType(TotalCount=0, ErrorCount=0), RepublishCount=ServiceCounterDataType(TotalCount=0, ErrorCount=0), TransferSubscriptionsCount=ServiceCounterDataType(TotalCount=0, ErrorCount=0), DeleteSubscriptionsCount=ServiceCounterDataType(TotalCount=0, ErrorCount=0), AddNodesCount=ServiceCounterDataType(TotalCount=0, ErrorCount=0), AddReferencesCount=ServiceCounterDataType(TotalCount=0, ErrorCount=0), DeleteNodesCount=ServiceCounterDataType(TotalCount=0, ErrorCount=0), DeleteReferencesCount=ServiceCounterDataType(TotalCount=0, ErrorCount=0), BrowseCount=ServiceCounterDataType(TotalCount=138, ErrorCount=0), BrowseNextCount=ServiceCounterDataType(TotalCount=0, ErrorCount=0), TranslateBrowsePathsToNodeIdsCount=ServiceCounterDataType(TotalCount=0, ErrorCount=0), QueryFirstCount=ServiceCounterDataType(TotalCount=0, ErrorCount=0), QueryNextCount=ServiceCounterDataType(TotalCount=0, ErrorCount=0), RegisterNodesCount=ServiceCounterDataType(TotalCount=0, ErrorCount=0), UnregisterNodesCount=ServiceCounterDataType(TotalCount=0, ErrorCount=0)) (SessionDiagnosticsDataType)
+                NodeId: ns=1;i=1223
+            [VAR] SessionId = NodeId(Identifier=UUID('a3a0f26a-e0cf-3347-bc3a-fe45f44deafc'), NamespaceIndex=1, NodeIdType=<NodeIdType.Guid: 4>) (NodeId)
+                  NodeId: ns=1;i=1224
+            [VAR] SessionName = Pure Python Async Client Session1 (str)
+                  NodeId: ns=1;i=1225
+            [VAR] ClientDescription = ApplicationDescription(ApplicationUri='urn:example.org:FreeOpcUa:opcua-asyncio', ProductUri='urn:freeopcua.github.io:client', ApplicationName=LocalizedText(Locale=None, Text='Pure Python Async Client'), ApplicationType=<ApplicationType.Client: 1>, GatewayServerUri=None, DiscoveryProfileUri=None, DiscoveryUrls=[]) (ApplicationDescription)
+                  NodeId: ns=1;i=1226
+            [VAR] ServerUri =  (str)
+                  NodeId: ns=1;i=1227
+            [VAR] EndpointUrl =  (str)
+                  NodeId: ns=1;i=1228
+            [VAR] LocaleIds = [] (list)
+                  NodeId: ns=1;i=1229
+            [VAR] ActualSessionTimeout = 3000000.0 (float)
+                  NodeId: ns=1;i=1230
+            [VAR] MaxResponseMessageSize = 0 (int)
+                  NodeId: ns=1;i=1231
+            [VAR] ClientConnectionTime = 2026-12-01 22:23:08.053000+00:00 (datetime)
+                  NodeId: ns=1;i=1232
+            [VAR] ClientLastContactTime = 2026-12-01 22:23:10.860000+00:00 (datetime)
+                  NodeId: ns=1;i=1233
+            [VAR] CurrentSubscriptionsCount = 0 (int)
+                  NodeId: ns=1;i=1234
+            [VAR] CurrentMonitoredItemsCount = 0 (int)
+                  NodeId: ns=1;i=1235
+            [VAR] CurrentPublishRequestsInQueue = 0 (int)
+                  NodeId: ns=1;i=1236
+            [VAR] TotalRequestCount = ServiceCounterDataType(TotalCount=600, ErrorCount=0) (ServiceCounterDataType)
+                  NodeId: ns=1;i=1237
+            [VAR] UnauthorizedRequestCount = 0 (int)
+                  NodeId: ns=1;i=1238
+            [VAR] ReadCount = ServiceCounterDataType(TotalCount=453, ErrorCount=0) (ServiceCounterDataType)
+                  NodeId: ns=1;i=1239
+            [VAR] HistoryReadCount = ServiceCounterDataType(TotalCount=0, ErrorCount=0) (ServiceCounterDataType)
+                  NodeId: ns=1;i=1240
+            [VAR] WriteCount = ServiceCounterDataType(TotalCount=0, ErrorCount=0) (ServiceCounterDataType)
+                  NodeId: ns=1;i=1241
+            [VAR] HistoryUpdateCount = ServiceCounterDataType(TotalCount=0, ErrorCount=0) (ServiceCounterDataType)
+                  NodeId: ns=1;i=1242
+            [VAR] CallCount = ServiceCounterDataType(TotalCount=0, ErrorCount=0) (ServiceCounterDataType)
+                  NodeId: ns=1;i=1243
+            [VAR] CreateMonitoredItemsCount = ServiceCounterDataType(TotalCount=0, ErrorCount=0) (ServiceCounterDataType)
+                  NodeId: ns=1;i=1244
+            [VAR] ModifyMonitoredItemsCount = ServiceCounterDataType(TotalCount=0, ErrorCount=0) (ServiceCounterDataType)
+                  NodeId: ns=1;i=1245
+            [VAR] SetMonitoringModeCount = ServiceCounterDataType(TotalCount=0, ErrorCount=0) (ServiceCounterDataType)
+                  NodeId: ns=1;i=1246
+            [VAR] SetTriggeringCount = ServiceCounterDataType(TotalCount=0, ErrorCount=0) (ServiceCounterDataType)
+                  NodeId: ns=1;i=1247
+            [VAR] DeleteMonitoredItemsCount = ServiceCounterDataType(TotalCount=0, ErrorCount=0) (ServiceCounterDataType)
+                  NodeId: ns=1;i=1248
+            [VAR] CreateSubscriptionCount = ServiceCounterDataType(TotalCount=0, ErrorCount=0) (ServiceCounterDataType)
+                  NodeId: ns=1;i=1249
+            [VAR] ModifySubscriptionCount = ServiceCounterDataType(TotalCount=0, ErrorCount=0) (ServiceCounterDataType)
+                  NodeId: ns=1;i=1250
+            [VAR] SetPublishingModeCount = ServiceCounterDataType(TotalCount=0, ErrorCount=0) (ServiceCounterDataType)
+                  NodeId: ns=1;i=1251
+            [VAR] PublishCount = ServiceCounterDataType(TotalCount=0, ErrorCount=0) (ServiceCounterDataType)
+                  NodeId: ns=1;i=1252
+            [VAR] RepublishCount = ServiceCounterDataType(TotalCount=0, ErrorCount=0) (ServiceCounterDataType)
+                  NodeId: ns=1;i=1253
+            [VAR] TransferSubscriptionsCount = ServiceCounterDataType(TotalCount=0, ErrorCount=0) (ServiceCounterDataType)
+                  NodeId: ns=1;i=1254
+            [VAR] DeleteSubscriptionsCount = ServiceCounterDataType(TotalCount=0, ErrorCount=0) (ServiceCounterDataType)
+                  NodeId: ns=1;i=1255
+            [VAR] AddNodesCount = ServiceCounterDataType(TotalCount=0, ErrorCount=0) (ServiceCounterDataType)
+                  NodeId: ns=1;i=1256
+            [VAR] AddReferencesCount = ServiceCounterDataType(TotalCount=0, ErrorCount=0) (ServiceCounterDataType)
+                  NodeId: ns=1;i=1257
+            [VAR] DeleteNodesCount = ServiceCounterDataType(TotalCount=0, ErrorCount=0) (ServiceCounterDataType)
+                  NodeId: ns=1;i=1258
+            [VAR] DeleteReferencesCount = ServiceCounterDataType(TotalCount=0, ErrorCount=0) (ServiceCounterDataType)
+                  NodeId: ns=1;i=1259
+            [VAR] BrowseCount = ServiceCounterDataType(TotalCount=175, ErrorCount=0) (ServiceCounterDataType)
+                  NodeId: ns=1;i=1260
+            [VAR] BrowseNextCount = ServiceCounterDataType(TotalCount=0, ErrorCount=0) (ServiceCounterDataType)
+                  NodeId: ns=1;i=1261
+            [VAR] TranslateBrowsePathsToNodeIdsCount = ServiceCounterDataType(TotalCount=0, ErrorCount=0) (ServiceCounterDataType)
+                  NodeId: ns=1;i=1262
+            [VAR] QueryFirstCount = ServiceCounterDataType(TotalCount=0, ErrorCount=0) (ServiceCounterDataType)
+                  NodeId: ns=1;i=1263
+            [VAR] QueryNextCount = ServiceCounterDataType(TotalCount=0, ErrorCount=0) (ServiceCounterDataType)
+                  NodeId: ns=1;i=1264
+            [VAR] RegisterNodesCount = ServiceCounterDataType(TotalCount=0, ErrorCount=0) (ServiceCounterDataType)
+                  NodeId: ns=1;i=1265
+            [VAR] UnregisterNodesCount = ServiceCounterDataType(TotalCount=0, ErrorCount=0) (ServiceCounterDataType)
+                  NodeId: ns=1;i=1266
+          [VAR] SubscriptionDiagnosticsArray = [] (list)
+                NodeId: ns=1;i=1331
+      [VAR] EnabledFlag = True (bool)
+            NodeId: i=2294
+    [OBJ] VendorServerInfo (NodeId: i=2295)
+    [OBJ] ServerRedundancy (NodeId: i=2296)
+      [VAR] RedundancySupport = 0 (int)
+            NodeId: i=3709
+      [VAR] RedundantServerArray = ExtensionObject(TypeId=NodeId(Identifier=0, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), Body=None) (ExtensionObject)
+            NodeId: i=11313
+    [OBJ] Namespaces (NodeId: i=11715)
+      [OBJ] http://opcfoundation.org/UA/ (NodeId: i=15957)
+        [VAR] NamespaceUri = http://opcfoundation.org/UA/ (str)
+              NodeId: i=15958
+        [VAR] NamespaceVersion = 1.05.04 (str)
+              NodeId: i=15959
+        [VAR] NamespacePublicationDate = 1601-01-01 00:00:00+00:00 (datetime)
+              NodeId: i=15960
+        [VAR] IsNamespaceSubset = False (bool)
+              NodeId: i=15961
+        [VAR] StaticNodeIdTypes = [0] (list)
+              NodeId: i=15962
+        [VAR] StaticNumericNodeIdRange = ['1:2252', '2270', '2273', '2280', '2283', '2291:2293', '2297:2734', '2738:2991', '2995', '2998:3703', '3710:11191', '11194:11195', '11202:11241', '11243:11272', '11276:11280', '11284:11311', '11315:11491', '11495:11501', '11503:11701', '11706', '11708', '11716:12164', '12169:12748', '12752:12872', '12875:12884', '12888:12910', '12912:14414', '14416:15003', '15005:15605', '15607:16300', '16306:17633', '17635:19090', '19092:24094', '24102:24103', '24105:31915', '31917:2147483647'] (list)
+              NodeId: i=15963
+        [VAR] StaticStringNodeIdPattern =  (str)
+              NodeId: i=15964
+        [VAR] DefaultRolePermissions = None (NoneType)
+              NodeId: i=16134
+        [VAR] DefaultUserRolePermissions = None (NoneType)
+              NodeId: i=16135
+        [VAR] DefaultAccessRestrictions = 0 (int)
+              NodeId: i=16136
+        [VAR] ModelVersion = 1.5.4 (str)
+              NodeId: i=32408
+    [METHOD] GetMonitoredItems (NodeId: i=11492)
+      [VAR] InputArguments = [Argument(Name='SubscriptionId', DataType=NodeId(Identifier=7, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None))] (list)
+            NodeId: i=11493
+      [VAR] OutputArguments = [Argument(Name='ServerHandles', DataType=NodeId(Identifier=7, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=1, ArrayDimensions=[0], Description=LocalizedText(Locale=None, Text=None)), Argument(Name='ClientHandles', DataType=NodeId(Identifier=7, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=1, ArrayDimensions=[0], Description=LocalizedText(Locale=None, Text=None))] (list)
+            NodeId: i=11494
+    [METHOD] ResendData (NodeId: i=12873)
+      [VAR] InputArguments = [Argument(Name='SubscriptionId', DataType=NodeId(Identifier=7, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None))] (list)
+            NodeId: i=12874
+    [METHOD] SetSubscriptionDurable (NodeId: i=12749)
+      [VAR] InputArguments = [Argument(Name='SubscriptionId', DataType=NodeId(Identifier=7, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None)), Argument(Name='LifetimeInHours', DataType=NodeId(Identifier=7, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None))] (list)
+            NodeId: i=12750
+      [VAR] OutputArguments = [Argument(Name='RevisedLifetimeInHours', DataType=NodeId(Identifier=7, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None))] (list)
+            NodeId: i=12751
+    [METHOD] RequestServerStateChange (NodeId: i=12886)
+      [VAR] InputArguments = [Argument(Name='State', DataType=NodeId(Identifier=852, NamespaceIndex=0, NodeIdType=<NodeIdType.FourByte: 1>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None)), Argument(Name='EstimatedReturnTime', DataType=NodeId(Identifier=13, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None)), Argument(Name='SecondsTillShutdown', DataType=NodeId(Identifier=7, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None)), Argument(Name='Reason', DataType=NodeId(Identifier=21, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None)), Argument(Name='Restart', DataType=NodeId(Identifier=1, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None))] (list)
+            NodeId: i=12887
+    [OBJ] Dictionaries (NodeId: i=17594)
+    [OBJ] Quantities (NodeId: i=32530)
+    [OBJ] DefaultHAConfiguration (NodeId: i=32637)
+      [OBJ] AggregateConfiguration (NodeId: i=32638)
+        [VAR] TreatUncertainAsBad = False (bool)
+              NodeId: i=32639
+        [VAR] PercentDataBad = 0 (int)
+              NodeId: i=32640
+        [VAR] PercentDataGood = 0 (int)
+              NodeId: i=32641
+        [VAR] UseSlopedExtrapolation = False (bool)
+              NodeId: i=32642
+      [OBJ] AggregateFunctions (NodeId: i=32643)
+      [VAR] Stepped = False (bool)
+            NodeId: i=32644
+      [VAR] Definition =  (str)
+            NodeId: i=32645
+      [VAR] MaxTimeInterval = 0.0 (float)
+            NodeId: i=32646
+      [VAR] MinTimeInterval = 0.0 (float)
+            NodeId: i=32647
+      [VAR] ExceptionDeviation = 0.0 (float)
+            NodeId: i=32648
+      [VAR] ExceptionDeviationFormat = 0 (int)
+            NodeId: i=32649
+      [VAR] StartOfArchive = 1601-01-01 00:00:00+00:00 (datetime)
+            NodeId: i=32650
+      [VAR] StartOfOnlineArchive = 1601-01-01 00:00:00+00:00 (datetime)
+            NodeId: i=32656
+      [VAR] ServerTimestampSupported = False (bool)
+            NodeId: i=32682
+      [VAR] MaxTimeStoredValues = 0.0 (float)
+            NodeId: i=32752
+      [VAR] MaxCountStoredValues = 0 (int)
+            NodeId: i=32753
+    [OBJ] DefaultHEConfiguration (NodeId: i=32754)
+      [OBJ] EventTypes (NodeId: i=32755)
+      [VAR] StartOfArchive = 1601-01-01 00:00:00+00:00 (datetime)
+            NodeId: i=32756
+      [VAR] StartOfOnlineArchive = 1601-01-01 00:00:00+00:00 (datetime)
+            NodeId: i=32757
+    [OBJ] ServerConfiguration (NodeId: i=12637)
+      [OBJ] CertificateGroups (NodeId: i=14053)
+        [OBJ] DefaultApplicationGroup (NodeId: i=14156)
+          [OBJ] TrustList (NodeId: i=12642)
+            [VAR] Size = 0 (int)
+                  NodeId: i=12643
+            [VAR] Writable = False (bool)
+                  NodeId: i=14157
+            [VAR] UserWritable = False (bool)
+                  NodeId: i=14158
+            [VAR] OpenCount = 0 (int)
+                  NodeId: i=12646
+            [METHOD] Open (NodeId: i=12647)
+              [VAR] InputArguments = [Argument(Name='Mode', DataType=NodeId(Identifier=3, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None))] (list)
+                    NodeId: i=12648
+              [VAR] OutputArguments = [Argument(Name='FileHandle', DataType=NodeId(Identifier=7, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None))] (list)
+                    NodeId: i=12649
+            [METHOD] Close (NodeId: i=12650)
+              [VAR] InputArguments = [Argument(Name='FileHandle', DataType=NodeId(Identifier=7, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None))] (list)
+                    NodeId: i=12651
+            [METHOD] Read (NodeId: i=12652)
+              [VAR] InputArguments = [Argument(Name='FileHandle', DataType=NodeId(Identifier=7, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None)), Argument(Name='Length', DataType=NodeId(Identifier=6, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None))] (list)
+                    NodeId: i=12653
+              [VAR] OutputArguments = [Argument(Name='Data', DataType=NodeId(Identifier=15, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None))] (list)
+                    NodeId: i=12654
+            [METHOD] Write (NodeId: i=12655)
+              [VAR] InputArguments = [Argument(Name='FileHandle', DataType=NodeId(Identifier=7, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None)), Argument(Name='Data', DataType=NodeId(Identifier=15, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None))] (list)
+                    NodeId: i=12656
+            [METHOD] GetPosition (NodeId: i=12657)
+              [VAR] InputArguments = [Argument(Name='FileHandle', DataType=NodeId(Identifier=7, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None))] (list)
+                    NodeId: i=12658
+              [VAR] OutputArguments = [Argument(Name='Position', DataType=NodeId(Identifier=9, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None))] (list)
+                    NodeId: i=12659
+            [METHOD] SetPosition (NodeId: i=12660)
+              [VAR] InputArguments = [Argument(Name='FileHandle', DataType=NodeId(Identifier=7, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None)), Argument(Name='Position', DataType=NodeId(Identifier=9, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None))] (list)
+                    NodeId: i=12661
+            [VAR] LastUpdateTime = 1601-01-01 00:00:00+00:00 (datetime)
+                  NodeId: i=12662
+            [METHOD] OpenWithMasks (NodeId: i=12663)
+              [VAR] InputArguments = [Argument(Name='Masks', DataType=NodeId(Identifier=7, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None))] (list)
+                    NodeId: i=12664
+              [VAR] OutputArguments = [Argument(Name='FileHandle', DataType=NodeId(Identifier=7, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None))] (list)
+                    NodeId: i=12665
+            [METHOD] CloseAndUpdate (NodeId: i=12666)
+              [VAR] InputArguments = [Argument(Name='FileHandle', DataType=NodeId(Identifier=7, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None))] (list)
+                    NodeId: i=14160
+              [VAR] OutputArguments = [Argument(Name='ApplyChangesRequired', DataType=NodeId(Identifier=1, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None))] (list)
+                    NodeId: i=12667
+            [METHOD] AddCertificate (NodeId: i=12668)
+              [VAR] InputArguments = [Argument(Name='Certificate', DataType=NodeId(Identifier=15, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None)), Argument(Name='IsTrustedCertificate', DataType=NodeId(Identifier=1, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None))] (list)
+                    NodeId: i=12669
+            [METHOD] RemoveCertificate (NodeId: i=12670)
+              [VAR] InputArguments = [Argument(Name='Thumbprint', DataType=NodeId(Identifier=12, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None)), Argument(Name='IsTrustedCertificate', DataType=NodeId(Identifier=1, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None))] (list)
+                    NodeId: i=12671
+          [VAR] CertificateTypes = [] (list)
+                NodeId: i=14161
+        [OBJ] DefaultHttpsGroup (NodeId: i=14088)
+          [OBJ] TrustList (NodeId: i=14089)
+            [VAR] Size = 0 (int)
+                  NodeId: i=14090
+            [VAR] Writable = False (bool)
+                  NodeId: i=14091
+            [VAR] UserWritable = False (bool)
+                  NodeId: i=14092
+            [VAR] OpenCount = 0 (int)
+                  NodeId: i=14093
+            [METHOD] Open (NodeId: i=14095)
+              [VAR] InputArguments = [Argument(Name='Mode', DataType=NodeId(Identifier=3, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None))] (list)
+                    NodeId: i=14096
+              [VAR] OutputArguments = [Argument(Name='FileHandle', DataType=NodeId(Identifier=7, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None))] (list)
+                    NodeId: i=14097
+            [METHOD] Close (NodeId: i=14098)
+              [VAR] InputArguments = [Argument(Name='FileHandle', DataType=NodeId(Identifier=7, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None))] (list)
+                    NodeId: i=14099
+            [METHOD] Read (NodeId: i=14100)
+              [VAR] InputArguments = [Argument(Name='FileHandle', DataType=NodeId(Identifier=7, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None)), Argument(Name='Length', DataType=NodeId(Identifier=6, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None))] (list)
+                    NodeId: i=14101
+              [VAR] OutputArguments = [Argument(Name='Data', DataType=NodeId(Identifier=15, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None))] (list)
+                    NodeId: i=14102
+            [METHOD] Write (NodeId: i=14103)
+              [VAR] InputArguments = [Argument(Name='FileHandle', DataType=NodeId(Identifier=7, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None)), Argument(Name='Data', DataType=NodeId(Identifier=15, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None))] (list)
+                    NodeId: i=14104
+            [METHOD] GetPosition (NodeId: i=14105)
+              [VAR] InputArguments = [Argument(Name='FileHandle', DataType=NodeId(Identifier=7, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None))] (list)
+                    NodeId: i=14106
+              [VAR] OutputArguments = [Argument(Name='Position', DataType=NodeId(Identifier=9, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None))] (list)
+                    NodeId: i=14107
+            [METHOD] SetPosition (NodeId: i=14108)
+              [VAR] InputArguments = [Argument(Name='FileHandle', DataType=NodeId(Identifier=7, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None)), Argument(Name='Position', DataType=NodeId(Identifier=9, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None))] (list)
+                    NodeId: i=14109
+            [VAR] LastUpdateTime = 1601-01-01 00:00:00+00:00 (datetime)
+                  NodeId: i=14110
+            [METHOD] OpenWithMasks (NodeId: i=14111)
+              [VAR] InputArguments = [Argument(Name='Masks', DataType=NodeId(Identifier=7, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None))] (list)
+                    NodeId: i=14112
+              [VAR] OutputArguments = [Argument(Name='FileHandle', DataType=NodeId(Identifier=7, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None))] (list)
+                    NodeId: i=14113
+            [METHOD] CloseAndUpdate (NodeId: i=14114)
+              [VAR] InputArguments = [Argument(Name='FileHandle', DataType=NodeId(Identifier=7, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None))] (list)
+                    NodeId: i=14115
+              [VAR] OutputArguments = [Argument(Name='ApplyChangesRequired', DataType=NodeId(Identifier=1, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None))] (list)
+                    NodeId: i=14116
+            [METHOD] AddCertificate (NodeId: i=14117)
+              [VAR] InputArguments = [Argument(Name='Certificate', DataType=NodeId(Identifier=15, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None)), Argument(Name='IsTrustedCertificate', DataType=NodeId(Identifier=1, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None))] (list)
+                    NodeId: i=14118
+            [METHOD] RemoveCertificate (NodeId: i=14119)
+              [VAR] InputArguments = [Argument(Name='Thumbprint', DataType=NodeId(Identifier=12, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None)), Argument(Name='IsTrustedCertificate', DataType=NodeId(Identifier=1, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None))] (list)
+                    NodeId: i=14120
+          [VAR] CertificateTypes = [] (list)
+                NodeId: i=14121
+        [OBJ] DefaultUserTokenGroup (NodeId: i=14122)
+          [OBJ] TrustList (NodeId: i=14123)
+            [VAR] Size = 0 (int)
+                  NodeId: i=14124
+            [VAR] Writable = False (bool)
+                  NodeId: i=14125
+            [VAR] UserWritable = False (bool)
+                  NodeId: i=14126
+            [VAR] OpenCount = 0 (int)
+                  NodeId: i=14127
+            [METHOD] Open (NodeId: i=14129)
+              [VAR] InputArguments = [Argument(Name='Mode', DataType=NodeId(Identifier=3, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None))] (list)
+                    NodeId: i=14130
+              [VAR] OutputArguments = [Argument(Name='FileHandle', DataType=NodeId(Identifier=7, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None))] (list)
+                    NodeId: i=14131
+            [METHOD] Close (NodeId: i=14132)
+              [VAR] InputArguments = [Argument(Name='FileHandle', DataType=NodeId(Identifier=7, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None))] (list)
+                    NodeId: i=14133
+            [METHOD] Read (NodeId: i=14134)
+              [VAR] InputArguments = [Argument(Name='FileHandle', DataType=NodeId(Identifier=7, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None)), Argument(Name='Length', DataType=NodeId(Identifier=6, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None))] (list)
+                    NodeId: i=14135
+              [VAR] OutputArguments = [Argument(Name='Data', DataType=NodeId(Identifier=15, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None))] (list)
+                    NodeId: i=14136
+            [METHOD] Write (NodeId: i=14137)
+              [VAR] InputArguments = [Argument(Name='FileHandle', DataType=NodeId(Identifier=7, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None)), Argument(Name='Data', DataType=NodeId(Identifier=15, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None))] (list)
+                    NodeId: i=14138
+            [METHOD] GetPosition (NodeId: i=14139)
+              [VAR] InputArguments = [Argument(Name='FileHandle', DataType=NodeId(Identifier=7, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None))] (list)
+                    NodeId: i=14140
+              [VAR] OutputArguments = [Argument(Name='Position', DataType=NodeId(Identifier=9, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None))] (list)
+                    NodeId: i=14141
+            [METHOD] SetPosition (NodeId: i=14142)
+              [VAR] InputArguments = [Argument(Name='FileHandle', DataType=NodeId(Identifier=7, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None)), Argument(Name='Position', DataType=NodeId(Identifier=9, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None))] (list)
+                    NodeId: i=14143
+            [VAR] LastUpdateTime = 1601-01-01 00:00:00+00:00 (datetime)
+                  NodeId: i=14144
+            [METHOD] OpenWithMasks (NodeId: i=14145)
+              [VAR] InputArguments = [Argument(Name='Masks', DataType=NodeId(Identifier=7, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None))] (list)
+                    NodeId: i=14146
+              [VAR] OutputArguments = [Argument(Name='FileHandle', DataType=NodeId(Identifier=7, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None))] (list)
+                    NodeId: i=14147
+            [METHOD] CloseAndUpdate (NodeId: i=14148)
+              [VAR] InputArguments = [Argument(Name='FileHandle', DataType=NodeId(Identifier=7, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None))] (list)
+                    NodeId: i=14149
+              [VAR] OutputArguments = [Argument(Name='ApplyChangesRequired', DataType=NodeId(Identifier=1, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None))] (list)
+                    NodeId: i=14150
+            [METHOD] AddCertificate (NodeId: i=14151)
+              [VAR] InputArguments = [Argument(Name='Certificate', DataType=NodeId(Identifier=15, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None)), Argument(Name='IsTrustedCertificate', DataType=NodeId(Identifier=1, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None))] (list)
+                    NodeId: i=14152
+            [METHOD] RemoveCertificate (NodeId: i=14153)
+              [VAR] InputArguments = [Argument(Name='Thumbprint', DataType=NodeId(Identifier=12, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None)), Argument(Name='IsTrustedCertificate', DataType=NodeId(Identifier=1, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None))] (list)
+                    NodeId: i=14154
+          [VAR] CertificateTypes = [] (list)
+                NodeId: i=14155
+      [VAR] ApplicationUri = urn:pvviewer:NodeOPCUA-Server (str)
+            NodeId: i=25706
+      [VAR] ProductUri = NodeOPCUA-Server (str)
+            NodeId: i=25725
+      [VAR] ApplicationType = 0 (int)
+            NodeId: i=25707
+      [VAR] ServerCapabilities = ['NA'] (list)
+            NodeId: i=12710
+      [VAR] SupportedPrivateKeyFormats = ['PEM'] (list)
+            NodeId: i=12639
+      [VAR] MaxTrustListSize = 0 (int)
+            NodeId: i=12640
+      [VAR] MulticastDnsEnabled = False (bool)
+            NodeId: i=12641
+      [VAR] HasSecureElement = False (bool)
+            NodeId: i=23597
+      [METHOD] UpdateCertificate (NodeId: i=13737)
+        [VAR] InputArguments = [Argument(Name='CertificateGroupId', DataType=NodeId(Identifier=17, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None)), Argument(Name='CertificateTypeId', DataType=NodeId(Identifier=17, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None)), Argument(Name='Certificate', DataType=NodeId(Identifier=15, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None)), Argument(Name='IssuerCertificates', DataType=NodeId(Identifier=15, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None)), Argument(Name='PrivateKeyFormat', DataType=NodeId(Identifier=12, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None)), Argument(Name='PrivateKey', DataType=NodeId(Identifier=15, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None))] (list)
+              NodeId: i=13738
+        [VAR] OutputArguments = [Argument(Name='ApplyChangesRequired', DataType=NodeId(Identifier=1, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None))] (list)
+              NodeId: i=13739
+      [METHOD] ApplyChanges (NodeId: i=12740)
+      [METHOD] CancelChanges (NodeId: i=25708)
+      [METHOD] CreateSigningRequest (NodeId: i=12737)
+        [VAR] InputArguments = [Argument(Name='CertificateGroupId', DataType=NodeId(Identifier=17, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None)), Argument(Name='CertificateTypeId', DataType=NodeId(Identifier=17, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None)), Argument(Name='SubjectName', DataType=NodeId(Identifier=12, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None)), Argument(Name='RegeneratePrivateKey', DataType=NodeId(Identifier=1, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None)), Argument(Name='Nonce', DataType=NodeId(Identifier=15, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None))] (list)
+              NodeId: i=12738
+        [VAR] OutputArguments = [Argument(Name='CertificateRequest', DataType=NodeId(Identifier=15, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None))] (list)
+              NodeId: i=12739
+      [METHOD] GetRejectedList (NodeId: i=12777)
+        [VAR] OutputArguments = [Argument(Name='Certificates', DataType=NodeId(Identifier=15, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None))] (list)
+              NodeId: i=12778
+      [METHOD] ResetToServerDefaults (NodeId: i=25709)
+      [OBJ] TransactionDiagnostics (NodeId: i=32336)
+        [VAR] StartTime = 1601-01-01 00:00:00+00:00 (datetime)
+              NodeId: i=32337
+        [VAR] EndTime = 1601-01-01 00:00:00+00:00 (datetime)
+              NodeId: i=32338
+        [VAR] Result = StatusCode(value=0) (StatusCode)
+              NodeId: i=32339
+        [VAR] AffectedTrustLists = [] (list)
+              NodeId: i=32340
+        [VAR] AffectedCertificateGroups = [] (list)
+              NodeId: i=32341
+        [VAR] Errors = ExtensionObject(TypeId=NodeId(Identifier=0, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), Body=None) (ExtensionObject)
+              NodeId: i=32342
+      [OBJ] KeyCredentialConfiguration (NodeId: i=18155)
+        [METHOD] CreateCredential (NodeId: i=17528)
+          [VAR] InputArguments = [Argument(Name='Name', DataType=NodeId(Identifier=12, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None)), Argument(Name='ResourceUri', DataType=NodeId(Identifier=12, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None)), Argument(Name='ProfileUri', DataType=NodeId(Identifier=12, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None)), Argument(Name='EndpointUrls', DataType=NodeId(Identifier=12, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None))] (list)
+                NodeId: i=17529
+          [VAR] OutputArguments = [Argument(Name='CredentialNodeId', DataType=NodeId(Identifier=17, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None))] (list)
+                NodeId: i=17530
+      [OBJ] AuthorizationServices (NodeId: i=17732)
+      [OBJ] UserManagement (NodeId: i=24290)
+        [VAR] Users = ExtensionObject(TypeId=NodeId(Identifier=0, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), Body=None) (ExtensionObject)
+              NodeId: i=24301
+        [VAR] PasswordLength = ExtensionObject(TypeId=NodeId(Identifier=0, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), Body=None) (ExtensionObject)
+              NodeId: i=24302
+        [VAR] PasswordOptions = 0 (int)
+              NodeId: i=24303
+        [VAR] PasswordRestrictions = LocalizedText(Locale=None, Text=None) (LocalizedText)
+              NodeId: i=24291
+        [METHOD] AddUser (NodeId: i=24304)
+          [VAR] InputArguments = [Argument(Name='UserName', DataType=NodeId(Identifier=12, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None)), Argument(Name='Password', DataType=NodeId(Identifier=12, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None)), Argument(Name='UserConfiguration', DataType=NodeId(Identifier=24279, NamespaceIndex=0, NodeIdType=<NodeIdType.FourByte: 1>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None)), Argument(Name='Description', DataType=NodeId(Identifier=12, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None))] (list)
+                NodeId: i=24305
+        [METHOD] ModifyUser (NodeId: i=24306)
+          [VAR] InputArguments = [Argument(Name='UserName', DataType=NodeId(Identifier=12, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None)), Argument(Name='ModifyPassword', DataType=NodeId(Identifier=1, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None)), Argument(Name='Password', DataType=NodeId(Identifier=12, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None)), Argument(Name='ModifyUserConfiguration', DataType=NodeId(Identifier=1, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None)), Argument(Name='UserConfiguration', DataType=NodeId(Identifier=24279, NamespaceIndex=0, NodeIdType=<NodeIdType.FourByte: 1>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None)), Argument(Name='ModifyDescription', DataType=NodeId(Identifier=1, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None)), Argument(Name='Description', DataType=NodeId(Identifier=12, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None))] (list)
+                NodeId: i=24307
+        [METHOD] RemoveUser (NodeId: i=24308)
+          [VAR] InputArguments = [Argument(Name='UserName', DataType=NodeId(Identifier=12, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None))] (list)
+                NodeId: i=24309
+        [METHOD] ChangePassword (NodeId: i=24310)
+          [VAR] InputArguments = [Argument(Name='OldPassword', DataType=NodeId(Identifier=12, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None)), Argument(Name='NewPassword', DataType=NodeId(Identifier=12, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None))] (list)
+                NodeId: i=24311
+    [OBJ] PublishSubscribe (NodeId: i=14443)
+      [METHOD] GetSecurityKeys (NodeId: i=15215)
+        [VAR] InputArguments = [Argument(Name='SecurityGroupId', DataType=NodeId(Identifier=12, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None)), Argument(Name='StartingTokenId', DataType=NodeId(Identifier=288, NamespaceIndex=0, NodeIdType=<NodeIdType.FourByte: 1>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None)), Argument(Name='RequestedKeyCount', DataType=NodeId(Identifier=7, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None))] (list)
+              NodeId: i=15216
+        [VAR] OutputArguments = [Argument(Name='SecurityPolicyUri', DataType=NodeId(Identifier=12, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None)), Argument(Name='FirstTokenId', DataType=NodeId(Identifier=288, NamespaceIndex=0, NodeIdType=<NodeIdType.FourByte: 1>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None)), Argument(Name='Keys', DataType=NodeId(Identifier=15, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None)), Argument(Name='TimeToNextKey', DataType=NodeId(Identifier=290, NamespaceIndex=0, NodeIdType=<NodeIdType.FourByte: 1>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None)), Argument(Name='KeyLifetime', DataType=NodeId(Identifier=290, NamespaceIndex=0, NodeIdType=<NodeIdType.FourByte: 1>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None))] (list)
+              NodeId: i=15217
+      [METHOD] GetSecurityGroup (NodeId: i=15440)
+        [VAR] InputArguments = [Argument(Name='SecurityGroupId', DataType=NodeId(Identifier=12, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None))] (list)
+              NodeId: i=15441
+        [VAR] OutputArguments = [Argument(Name='SecurityGroupNodeId', DataType=NodeId(Identifier=17, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None))] (list)
+              NodeId: i=15442
+      [OBJ] SecurityGroups (NodeId: i=15443)
+        [METHOD] AddSecurityGroup (NodeId: i=15444)
+          [VAR] InputArguments = [Argument(Name='SecurityGroupName', DataType=NodeId(Identifier=12, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None)), Argument(Name='KeyLifetime', DataType=NodeId(Identifier=290, NamespaceIndex=0, NodeIdType=<NodeIdType.FourByte: 1>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None)), Argument(Name='SecurityPolicyUri', DataType=NodeId(Identifier=12, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None)), Argument(Name='MaxFutureKeyCount', DataType=NodeId(Identifier=7, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None)), Argument(Name='MaxPastKeyCount', DataType=NodeId(Identifier=7, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None))] (list)
+                NodeId: i=15445
+          [VAR] OutputArguments = [Argument(Name='SecurityGroupId', DataType=NodeId(Identifier=12, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None)), Argument(Name='SecurityGroupNodeId', DataType=NodeId(Identifier=17, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None))] (list)
+                NodeId: i=15446
+        [METHOD] RemoveSecurityGroup (NodeId: i=15447)
+          [VAR] InputArguments = [Argument(Name='SecurityGroupNodeId', DataType=NodeId(Identifier=17, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None))] (list)
+                NodeId: i=15448
+      [OBJ] KeyPushTargets (NodeId: i=25440)
+        [METHOD] AddPushTarget (NodeId: i=25441)
+          [VAR] InputArguments = [Argument(Name='ApplicationUri', DataType=NodeId(Identifier=12, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None)), Argument(Name='EndpointUrl', DataType=NodeId(Identifier=12, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None)), Argument(Name='SecurityPolicyUri', DataType=NodeId(Identifier=12, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None)), Argument(Name='UserTokenType', DataType=NodeId(Identifier=304, NamespaceIndex=0, NodeIdType=<NodeIdType.FourByte: 1>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None)), Argument(Name='RequestedKeyCount', DataType=NodeId(Identifier=5, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None)), Argument(Name='RetryInterval', DataType=NodeId(Identifier=290, NamespaceIndex=0, NodeIdType=<NodeIdType.FourByte: 1>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None))] (list)
+                NodeId: i=25442
+          [VAR] OutputArguments = [Argument(Name='PushTargetId', DataType=NodeId(Identifier=17, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None))] (list)
+                NodeId: i=25443
+        [METHOD] RemovePushTarget (NodeId: i=25444)
+          [VAR] InputArguments = [Argument(Name='PushTargetId', DataType=NodeId(Identifier=17, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None))] (list)
+                NodeId: i=25445
+      [METHOD] SetSecurityKeys (NodeId: i=17364)
+        [VAR] InputArguments = [Argument(Name='SecurityGroupId', DataType=NodeId(Identifier=12, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None)), Argument(Name='SecurityPolicyUri', DataType=NodeId(Identifier=12, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None)), Argument(Name='CurrentTokenId', DataType=NodeId(Identifier=288, NamespaceIndex=0, NodeIdType=<NodeIdType.FourByte: 1>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None)), Argument(Name='CurrentKey', DataType=NodeId(Identifier=15, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None)), Argument(Name='FutureKeys', DataType=NodeId(Identifier=15, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None)), Argument(Name='TimeToNextKey', DataType=NodeId(Identifier=290, NamespaceIndex=0, NodeIdType=<NodeIdType.FourByte: 1>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None)), Argument(Name='KeyLifetime', DataType=NodeId(Identifier=290, NamespaceIndex=0, NodeIdType=<NodeIdType.FourByte: 1>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None))] (list)
+              NodeId: i=17365
+      [METHOD] AddConnection (NodeId: i=17366)
+        [VAR] InputArguments = [Argument(Name='Configuration', DataType=NodeId(Identifier=15617, NamespaceIndex=0, NodeIdType=<NodeIdType.FourByte: 1>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None))] (list)
+              NodeId: i=17367
+        [VAR] OutputArguments = [Argument(Name='ConnectionId', DataType=NodeId(Identifier=17, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None))] (list)
+              NodeId: i=17368
+      [METHOD] RemoveConnection (NodeId: i=17369)
+        [VAR] InputArguments = [Argument(Name='ConnectionId', DataType=NodeId(Identifier=17, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None))] (list)
+              NodeId: i=17370
+      [OBJ] PublishedDataSets (NodeId: i=17371)
+      [OBJ] SubscribedDataSets (NodeId: i=23658)
+      [OBJ] PubSubConfiguration (NodeId: i=25451)
+        [VAR] Size = 0 (int)
+              NodeId: i=25452
+        [VAR] Writable = False (bool)
+              NodeId: i=25453
+        [VAR] UserWritable = False (bool)
+              NodeId: i=25454
+        [VAR] OpenCount = 0 (int)
+              NodeId: i=25455
+        [METHOD] Open (NodeId: i=25459)
+          [VAR] InputArguments = [Argument(Name='Mode', DataType=NodeId(Identifier=3, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None))] (list)
+                NodeId: i=25460
+          [VAR] OutputArguments = [Argument(Name='FileHandle', DataType=NodeId(Identifier=7, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None))] (list)
+                NodeId: i=25461
+        [METHOD] Close (NodeId: i=25462)
+          [VAR] InputArguments = [Argument(Name='FileHandle', DataType=NodeId(Identifier=7, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None))] (list)
+                NodeId: i=25463
+        [METHOD] Read (NodeId: i=25464)
+          [VAR] InputArguments = [Argument(Name='FileHandle', DataType=NodeId(Identifier=7, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None)), Argument(Name='Length', DataType=NodeId(Identifier=6, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None))] (list)
+                NodeId: i=25465
+          [VAR] OutputArguments = [Argument(Name='Data', DataType=NodeId(Identifier=15, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None))] (list)
+                NodeId: i=25466
+        [METHOD] Write (NodeId: i=25467)
+          [VAR] InputArguments = [Argument(Name='FileHandle', DataType=NodeId(Identifier=7, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None)), Argument(Name='Data', DataType=NodeId(Identifier=15, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None))] (list)
+                NodeId: i=25468
+        [METHOD] GetPosition (NodeId: i=25469)
+          [VAR] InputArguments = [Argument(Name='FileHandle', DataType=NodeId(Identifier=7, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None))] (list)
+                NodeId: i=25470
+          [VAR] OutputArguments = [Argument(Name='Position', DataType=NodeId(Identifier=9, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None))] (list)
+                NodeId: i=25471
+        [METHOD] SetPosition (NodeId: i=25472)
+          [VAR] InputArguments = [Argument(Name='FileHandle', DataType=NodeId(Identifier=7, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None)), Argument(Name='Position', DataType=NodeId(Identifier=9, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None))] (list)
+                NodeId: i=25473
+        [METHOD] ReserveIds (NodeId: i=25474)
+          [VAR] InputArguments = [Argument(Name='TransportProfileUri', DataType=NodeId(Identifier=12, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None)), Argument(Name='NumReqWriterGroupIds', DataType=NodeId(Identifier=5, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None)), Argument(Name='NumReqDataSetWriterIds', DataType=NodeId(Identifier=5, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None))] (list)
+                NodeId: i=25475
+          [VAR] OutputArguments = [Argument(Name='DefaultPublisherId', DataType=NodeId(Identifier=24, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None)), Argument(Name='WriterGroupIds', DataType=NodeId(Identifier=5, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None)), Argument(Name='DataSetWriterIds', DataType=NodeId(Identifier=5, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None))] (list)
+                NodeId: i=25476
+        [METHOD] CloseAndUpdate (NodeId: i=25477)
+          [VAR] InputArguments = [Argument(Name='FileHandle', DataType=NodeId(Identifier=7, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None)), Argument(Name='RequireCompleteUpdate', DataType=NodeId(Identifier=1, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None)), Argument(Name='ConfigurationReferences', DataType=NodeId(Identifier=25519, NamespaceIndex=0, NodeIdType=<NodeIdType.FourByte: 1>), ValueRank=1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None))] (list)
+                NodeId: i=25478
+          [VAR] OutputArguments = [Argument(Name='ChangesApplied', DataType=NodeId(Identifier=1, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None)), Argument(Name='ReferencesResults', DataType=NodeId(Identifier=19, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None)), Argument(Name='ConfigurationValues', DataType=NodeId(Identifier=25520, NamespaceIndex=0, NodeIdType=<NodeIdType.FourByte: 1>), ValueRank=1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None)), Argument(Name='ConfigurationObjects', DataType=NodeId(Identifier=17, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None))] (list)
+                NodeId: i=25479
+      [OBJ] Status (NodeId: i=17405)
+        [VAR] State = 0 (int)
+              NodeId: i=17406
+      [OBJ] Diagnostics (NodeId: i=17409)
+        [VAR] DiagnosticsLevel = 0 (int)
+              NodeId: i=17410
+        [VAR] TotalInformation = 0 (int)
+              NodeId: i=17411
+          [VAR] Active = False (bool)
+                NodeId: i=17412
+          [VAR] Classification = 0 (int)
+                NodeId: i=17413
+          [VAR] DiagnosticsLevel = 0 (int)
+                NodeId: i=17414
+        [VAR] TotalError = 0 (int)
+              NodeId: i=17416
+          [VAR] Active = False (bool)
+                NodeId: i=17417
+          [VAR] Classification = 0 (int)
+                NodeId: i=17418
+          [VAR] DiagnosticsLevel = 0 (int)
+                NodeId: i=17419
+        [METHOD] Reset (NodeId: i=17421)
+        [VAR] SubError = False (bool)
+              NodeId: i=17422
+        [OBJ] Counters (NodeId: i=17423)
+          [VAR] StateError = 0 (int)
+                NodeId: i=17424
+            [VAR] Active = False (bool)
+                  NodeId: i=17425
+            [VAR] Classification = 1 (int)
+                  NodeId: i=17426
+            [VAR] DiagnosticsLevel = 0 (int)
+                  NodeId: i=17429
+          [VAR] StateOperationalByMethod = 0 (int)
+                NodeId: i=17431
+            [VAR] Active = False (bool)
+                  NodeId: i=17432
+            [VAR] Classification = 0 (int)
+                  NodeId: i=17433
+            [VAR] DiagnosticsLevel = 0 (int)
+                  NodeId: i=17434
+          [VAR] StateOperationalByParent = 0 (int)
+                NodeId: i=17436
+            [VAR] Active = False (bool)
+                  NodeId: i=17437
+            [VAR] Classification = 0 (int)
+                  NodeId: i=17438
+            [VAR] DiagnosticsLevel = 0 (int)
+                  NodeId: i=17439
+          [VAR] StateOperationalFromError = 0 (int)
+                NodeId: i=17441
+            [VAR] Active = False (bool)
+                  NodeId: i=17442
+            [VAR] Classification = 0 (int)
+                  NodeId: i=17443
+            [VAR] DiagnosticsLevel = 0 (int)
+                  NodeId: i=17444
+          [VAR] StatePausedByParent = 0 (int)
+                NodeId: i=17446
+            [VAR] Active = False (bool)
+                  NodeId: i=17447
+            [VAR] Classification = 0 (int)
+                  NodeId: i=17448
+            [VAR] DiagnosticsLevel = 0 (int)
+                  NodeId: i=17449
+          [VAR] StateDisabledByMethod = 0 (int)
+                NodeId: i=17451
+            [VAR] Active = False (bool)
+                  NodeId: i=17452
+            [VAR] Classification = 0 (int)
+                  NodeId: i=17453
+            [VAR] DiagnosticsLevel = 0 (int)
+                  NodeId: i=17454
+        [OBJ] LiveValues (NodeId: i=17457)
+          [VAR] ConfiguredDataSetWriters = 0 (int)
+                NodeId: i=17458
+            [VAR] DiagnosticsLevel = 0 (int)
+                  NodeId: i=17459
+          [VAR] ConfiguredDataSetReaders = 0 (int)
+                NodeId: i=17460
+            [VAR] DiagnosticsLevel = 0 (int)
+                  NodeId: i=17461
+          [VAR] OperationalDataSetWriters = 0 (int)
+                NodeId: i=17462
+            [VAR] DiagnosticsLevel = 0 (int)
+                  NodeId: i=17463
+          [VAR] OperationalDataSetReaders = 0 (int)
+                NodeId: i=17464
+            [VAR] DiagnosticsLevel = 0 (int)
+                  NodeId: i=17466
+      [OBJ] PubSubCapablities (NodeId: i=23678)
+        [VAR] MaxPubSubConnections = 0 (int)
+              NodeId: i=23679
+        [VAR] MaxWriterGroups = 0 (int)
+              NodeId: i=23680
+        [VAR] MaxReaderGroups = 0 (int)
+              NodeId: i=23681
+        [VAR] MaxDataSetWriters = 0 (int)
+              NodeId: i=23682
+        [VAR] MaxDataSetReaders = 0 (int)
+              NodeId: i=23683
+        [VAR] MaxFieldsPerDataSet = 0 (int)
+              NodeId: i=23684
+        [VAR] MaxDataSetWritersPerGroup = 0 (int)
+              NodeId: i=32398
+        [VAR] MaxSecurityGroups = 0 (int)
+              NodeId: i=32839
+        [VAR] MaxPushTargets = 0 (int)
+              NodeId: i=32840
+        [VAR] MaxPublishedDataSets = 0 (int)
+              NodeId: i=32841
+        [VAR] MaxStandaloneSubscribedDataSets = 0 (int)
+              NodeId: i=32842
+        [VAR] MaxNetworkMessageSizeDatagram = 0 (int)
+              NodeId: i=32399
+        [VAR] MaxNetworkMessageSizeBroker = 0 (int)
+              NodeId: i=32400
+        [VAR] SupportSecurityKeyPull = False (bool)
+              NodeId: i=32401
+        [VAR] SupportSecurityKeyPush = False (bool)
+              NodeId: i=32402
+        [VAR] SupportSecurityKeyServer = False (bool)
+              NodeId: i=32843
+      [OBJ] DataSetClasses (NodeId: i=23685)
+      [VAR] SupportedTransportProfiles = [] (list)
+            NodeId: i=17481
+      [VAR] DefaultDatagramPublisherId = 0 (int)
+            NodeId: i=25480
+      [VAR] ConfigurationVersion = 0 (int)
+            NodeId: i=25481
+      [VAR] DefaultSecurityKeyServices = ExtensionObject(TypeId=NodeId(Identifier=0, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), Body=None) (ExtensionObject)
+            NodeId: i=32403
+      [VAR] ConfigurationProperties = ExtensionObject(TypeId=NodeId(Identifier=0, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), Body=None) (ExtensionObject)
+            NodeId: i=32404
+    [OBJ] Resources (NodeId: i=24226)
+      [OBJ] ManagedApplications (NodeId: i=16706)
+      [OBJ] ProvisionableDevice (NodeId: i=29878)
+        [VAR] IsSingleton = False (bool)
+              NodeId: i=29879
+        [METHOD] RequestTickets (NodeId: i=29880)
+          [VAR] OutputArguments = [Argument(Name='Tickets', DataType=NodeId(Identifier=25726, NamespaceIndex=0, NodeIdType=<NodeIdType.FourByte: 1>), ValueRank=1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None))] (list)
+                NodeId: i=29881
+      [OBJ] Communication (NodeId: i=24227)
+        [OBJ] MappingTables (NodeId: i=24228)
+        [OBJ] NetworkInterfaces (NodeId: i=24229)
+        [OBJ] Streams (NodeId: i=24230)
+          [OBJ] TalkerStreams (NodeId: i=24231)
+          [OBJ] ListenerStreams (NodeId: i=24232)
+        [OBJ] LLDP (NodeId: i=18958)
+          [OBJ] LocalSystemData (NodeId: i=18965)
+            [VAR] ChassisIdSubtype = 0 (int)
+                  NodeId: i=18966
+            [VAR] ChassisId =  (str)
+                  NodeId: i=18967
+            [VAR] SystemName =  (str)
+                  NodeId: i=18968
+            [VAR] SystemDescription =  (str)
+                  NodeId: i=18969
+          [OBJ] Ports (NodeId: i=18972)
+  [OBJ] Aliases (NodeId: i=23470)
+    [METHOD] FindAlias (NodeId: i=23476)
+      [VAR] InputArguments = [Argument(Name='AliasNameSearchPattern', DataType=NodeId(Identifier=12, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None)), Argument(Name='ReferenceTypeFilter', DataType=NodeId(Identifier=17, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None))] (list)
+            NodeId: i=23477
+      [VAR] OutputArguments = [Argument(Name='AliasNodeList', DataType=NodeId(Identifier=23468, NamespaceIndex=0, NodeIdType=<NodeIdType.FourByte: 1>), ValueRank=1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None))] (list)
+            NodeId: i=23478
+    [VAR] LastChange = 0 (int)
+          NodeId: i=32852
+    [OBJ] TagVariables (NodeId: i=23479)
+      [METHOD] FindAlias (NodeId: i=23485)
+        [VAR] InputArguments = [Argument(Name='AliasNameSearchPattern', DataType=NodeId(Identifier=12, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None)), Argument(Name='ReferenceTypeFilter', DataType=NodeId(Identifier=17, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None))] (list)
+              NodeId: i=23486
+        [VAR] OutputArguments = [Argument(Name='AliasNodeList', DataType=NodeId(Identifier=23468, NamespaceIndex=0, NodeIdType=<NodeIdType.FourByte: 1>), ValueRank=1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None))] (list)
+              NodeId: i=23487
+    [OBJ] Topics (NodeId: i=23488)
+      [METHOD] FindAlias (NodeId: i=23494)
+        [VAR] InputArguments = [Argument(Name='AliasNameSearchPattern', DataType=NodeId(Identifier=12, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None)), Argument(Name='ReferenceTypeFilter', DataType=NodeId(Identifier=17, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), ValueRank=-1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None))] (list)
+              NodeId: i=23495
+        [VAR] OutputArguments = [Argument(Name='AliasNodeList', DataType=NodeId(Identifier=23468, NamespaceIndex=0, NodeIdType=<NodeIdType.FourByte: 1>), ValueRank=1, ArrayDimensions=[], Description=LocalizedText(Locale=None, Text=None))] (list)
+              NodeId: i=23496
+  [OBJ] SYS (NodeId: ns=1;i=1000)
+    [VAR] SYS_STATUS = 0.0 (float)
+          NodeId: ns=1;s=SYS_STATUS
+  [OBJ] P1 (NodeId: ns=1;i=1001)
+    [VAR] P1_STATUS = 0.0 (float)
+          NodeId: ns=1;s=P1_STATUS
+    [VAR] P1_010_PumpgStatn = False (bool)
+          NodeId: ns=1;s=P1_010_PumpgStatn
+    [VAR] P1_004_RUTimeCtrl = True (bool)
+          NodeId: ns=1;s=P1_004_RUTimeCtrl
+    [VAR] P1_009_ErrorAckn = None (NoneType)
+          NodeId: ns=1;s=P1_009_ErrorAckn
+    [VAR] P1_002_Standby = False (bool)
+          NodeId: ns=1;s=P1_002_Standby
+    [VAR] P1_012_EnableVent = False (bool)
+          NodeId: ns=1;s=P1_012_EnableVent
+    [VAR] P1_001_Heating = False (bool)
+          NodeId: ns=1;s=P1_001_Heating
+    [VAR] P1_055_Cfg AO1 = 0.0 (float)
+          NodeId: ns=1;s=P1_055_Cfg AO1
+    [VAR] P1_023_MotorPump = True (bool)
+          NodeId: ns=1;s=P1_023_MotorPump
+    [VAR] P1_024_Cfg DO1 = 0.0 (float)
+          NodeId: ns=1;s=P1_024_Cfg DO1
+    [VAR] P1_025_OpMode BKP = 0.0 (float)
+          NodeId: ns=1;s=P1_025_OpMode BKP
+    [VAR] P1_017_CfgSpdSwPt = 0.0 (float)
+          NodeId: ns=1;s=P1_017_CfgSpdSwPt
+    [VAR] P1_019_Cfg DO2 = 1.0 (float)
+          NodeId: ns=1;s=P1_019_Cfg DO2
+    [VAR] P1_026_SpdSetMode = 0.0 (float)
+          NodeId: ns=1;s=P1_026_SpdSetMode
+    [VAR] P1_035_Cfg Acc A1 = 0.0 (float)
+          NodeId: ns=1;s=P1_035_Cfg Acc A1
+    [VAR] P1_027_GasMode = 0.0 (float)
+          NodeId: ns=1;s=P1_027_GasMode
+    [VAR] P1_030_VentMode = 2.0 (float)
+          NodeId: ns=1;s=P1_030_VentMode
+    [VAR] P1_036_Cfg Acc B1 = 1.0 (float)
+          NodeId: ns=1;s=P1_036_Cfg Acc B1
+    [VAR] P1_058_TmpMgtMode = 0.0 (float)
+          NodeId: ns=1;s=P1_058_TmpMgtMode
+    [VAR] P1_060_CtrlViaInt = 2.0 (float)
+          NodeId: ns=1;s=P1_060_CtrlViaInt
+    [VAR] P1_061_IntSelLckd = False (bool)
+          NodeId: ns=1;s=P1_061_IntSelLckd
+    [VAR] P1_062_Cfg DI1 = 1.0 (float)
+          NodeId: ns=1;s=P1_062_Cfg DI1
+    [VAR] P1_041_Press1HVen = 2.0 (float)
+          NodeId: ns=1;s=P1_041_Press1HVen
+    [VAR] P1_050_SealingGas = False (bool)
+          NodeId: ns=1;s=P1_050_SealingGas
+    [VAR] P1_068_Cfg Acc C1 = 0.0 (float)
+          NodeId: ns=1;s=P1_068_Cfg Acc C1
+    [VAR] P1_063_Cfg DI2 = 2.0 (float)
+          NodeId: ns=1;s=P1_063_Cfg DI2
+    [VAR] P1_069_Cfg Acc D1 = 0.0 (float)
+          NodeId: ns=1;s=P1_069_Cfg Acc D1
+    [VAR] P1_302_SpdSwPtAtt = False (bool)
+          NodeId: ns=1;s=P1_302_SpdSwPtAtt
+    [VAR] P1_304_OvTempElec = False (bool)
+          NodeId: ns=1;s=P1_304_OvTempElec
+    [VAR] P1_303_Error code = 000000 (str)
+          NodeId: ns=1;s=P1_303_Error code
+    [VAR] P1_307_PumpAccel = False (bool)
+          NodeId: ns=1;s=P1_307_PumpAccel
+    [VAR] P1_300_RemotePrio = False (bool)
+          NodeId: ns=1;s=P1_300_RemotePrio
+    [VAR] P1_309_ActualSpd = 0.0 (float)
+          NodeId: ns=1;s=P1_309_ActualSpd
+      [VAR] P1_309_ActualSpd_unit = ExtensionObject(TypeId=NodeId(Identifier=0, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), Body=None) (ExtensionObject)
+            NodeId: ns=1;s=P1_309_ActualSpd_unit
+    [VAR] P1_308_SetRotSpd = 1500.0 (float)
+          NodeId: ns=1;s=P1_308_SetRotSpd
+      [VAR] P1_308_SetRotSpd_unit = ExtensionObject(TypeId=NodeId(Identifier=0, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), Body=None) (ExtensionObject)
+            NodeId: ns=1;s=P1_308_SetRotSpd_unit
+    [VAR] P1_311_OpHrsPump = 267.0 (float)
+          NodeId: ns=1;s=P1_311_OpHrsPump
+      [VAR] P1_311_OpHrsPump_unit = ExtensionObject(TypeId=NodeId(Identifier=0, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), Body=None) (ExtensionObject)
+            NodeId: ns=1;s=P1_311_OpHrsPump_unit
+    [VAR] P1_306_SetSpdAtt = False (bool)
+          NodeId: ns=1;s=P1_306_SetSpdAtt
+    [VAR] P1_305_OvTempPump = False (bool)
+          NodeId: ns=1;s=P1_305_OvTempPump
+    [VAR] P1_314_OpHrsElec = 1297.0 (float)
+          NodeId: ns=1;s=P1_314_OpHrsElec
+      [VAR] P1_314_OpHrsElec_unit = ExtensionObject(TypeId=NodeId(Identifier=0, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), Body=None) (ExtensionObject)
+            NodeId: ns=1;s=P1_314_OpHrsElec_unit
+    [VAR] P1_310_DrvCurrent = 0.0 (float)
+          NodeId: ns=1;s=P1_310_DrvCurrent
+      [VAR] P1_310_DrvCurrent_unit = ExtensionObject(TypeId=NodeId(Identifier=0, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), Body=None) (ExtensionObject)
+            NodeId: ns=1;s=P1_310_DrvCurrent_unit
+    [VAR] P1_313_DrvVoltage = 24.219999313354492 (float)
+          NodeId: ns=1;s=P1_313_DrvVoltage
+      [VAR] P1_313_DrvVoltage_unit = ExtensionObject(TypeId=NodeId(Identifier=0, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), Body=None) (ExtensionObject)
+            NodeId: ns=1;s=P1_313_DrvVoltage_unit
+    [VAR] P1_316_DrvPower = 0.0 (float)
+          NodeId: ns=1;s=P1_316_DrvPower
+      [VAR] P1_316_DrvPower_unit = ExtensionObject(TypeId=NodeId(Identifier=0, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), Body=None) (ExtensionObject)
+            NodeId: ns=1;s=P1_316_DrvPower_unit
+    [VAR] P1_315_NominalSpd = 1500.0 (float)
+          NodeId: ns=1;s=P1_315_NominalSpd
+      [VAR] P1_315_NominalSpd_unit = ExtensionObject(TypeId=NodeId(Identifier=0, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), Body=None) (ExtensionObject)
+            NodeId: ns=1;s=P1_315_NominalSpd_unit
+    [VAR] P1_312_Fw version = 010600 (str)
+          NodeId: ns=1;s=P1_312_Fw version
+    [VAR] P1_349_ElecName = TC 80 (str)
+          NodeId: ns=1;s=P1_349_ElecName
+    [VAR] P1_330_TempPmpBot = 28.0 (float)
+          NodeId: ns=1;s=P1_330_TempPmpBot
+      [VAR] P1_330_TempPmpBot_unit = ExtensionObject(TypeId=NodeId(Identifier=0, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), Body=None) (ExtensionObject)
+            NodeId: ns=1;s=P1_330_TempPmpBot_unit
+    [VAR] P1_336_AccelDecel = 0.0 (float)
+          NodeId: ns=1;s=P1_336_AccelDecel
+      [VAR] P1_336_AccelDecel_unit = ExtensionObject(TypeId=NodeId(Identifier=0, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), Body=None) (ExtensionObject)
+            NodeId: ns=1;s=P1_336_AccelDecel_unit
+    [VAR] P1_355_SerialNo = 72886593 (str)
+          NodeId: ns=1;s=P1_355_SerialNo
+    [VAR] P1_354_HW Version = 010200 (str)
+          NodeId: ns=1;s=P1_354_HW Version
+    [VAR] P1_319_PumpCycles = 132.0 (float)
+          NodeId: ns=1;s=P1_319_PumpCycles
+    [VAR] P1_324_TmpPwrStg = 34.0 (float)
+          NodeId: ns=1;s=P1_324_TmpPwrStg
+      [VAR] P1_324_TmpPwrStg_unit = ExtensionObject(TypeId=NodeId(Identifier=0, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), Body=None) (ExtensionObject)
+            NodeId: ns=1;s=P1_324_TmpPwrStg_unit
+    [VAR] P1_360_ErrHist1 = 000000 (str)
+          NodeId: ns=1;s=P1_360_ErrHist1
+    [VAR] P1_361_ErrHist2 = 000000 (str)
+          NodeId: ns=1;s=P1_361_ErrHist2
+    [VAR] P1_326_TempElec = 37.0 (float)
+          NodeId: ns=1;s=P1_326_TempElec
+      [VAR] P1_326_TempElec_unit = ExtensionObject(TypeId=NodeId(Identifier=0, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), Body=None) (ExtensionObject)
+            NodeId: ns=1;s=P1_326_TempElec_unit
+    [VAR] P1_362_ErrHist3 = 000000 (str)
+          NodeId: ns=1;s=P1_362_ErrHist3
+    [VAR] P1_364_ErrHist5 = 000000 (str)
+          NodeId: ns=1;s=P1_364_ErrHist5
+    [VAR] P1_363_ErrHist4 = 000000 (str)
+          NodeId: ns=1;s=P1_363_ErrHist4
+    [VAR] P1_367_ErrHist8 = 000000 (str)
+          NodeId: ns=1;s=P1_367_ErrHist8
+    [VAR] P1_366_ErrHist7 = 000000 (str)
+          NodeId: ns=1;s=P1_366_ErrHist7
+    [VAR] P1_369_ErrHist10 = 000000 (str)
+          NodeId: ns=1;s=P1_369_ErrHist10
+    [VAR] P1_365_ErrHist6 = 000000 (str)
+          NodeId: ns=1;s=P1_365_ErrHist6
+    [VAR] P1_398_ActualSpd = 0.0 (float)
+          NodeId: ns=1;s=P1_398_ActualSpd
+      [VAR] P1_398_ActualSpd_unit = ExtensionObject(TypeId=NodeId(Identifier=0, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), Body=None) (ExtensionObject)
+            NodeId: ns=1;s=P1_398_ActualSpd_unit
+    [VAR] P1_397_SetRotSpd = 90000.0 (float)
+          NodeId: ns=1;s=P1_397_SetRotSpd
+      [VAR] P1_397_SetRotSpd_unit = ExtensionObject(TypeId=NodeId(Identifier=0, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), Body=None) (ExtensionObject)
+            NodeId: ns=1;s=P1_397_SetRotSpd_unit
+    [VAR] P1_384_TempRotor = 29.0 (float)
+          NodeId: ns=1;s=P1_384_TempRotor
+      [VAR] P1_384_TempRotor_unit = ExtensionObject(TypeId=NodeId(Identifier=0, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), Body=None) (ExtensionObject)
+            NodeId: ns=1;s=P1_384_TempRotor_unit
+    [VAR] P1_399_NominalSpd = 90000.0 (float)
+          NodeId: ns=1;s=P1_399_NominalSpd
+      [VAR] P1_399_NominalSpd_unit = ExtensionObject(TypeId=NodeId(Identifier=0, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), Body=None) (ExtensionObject)
+            NodeId: ns=1;s=P1_399_NominalSpd_unit
+    [VAR] P1_396_AddID = 30821.0 (float)
+          NodeId: ns=1;s=P1_396_AddID
+    [VAR] P1_368_ErrHist9 = 000000 (str)
+          NodeId: ns=1;s=P1_368_ErrHist9
+    [VAR] P1_700_RUTimeSVal = 8.0 (float)
+          NodeId: ns=1;s=P1_700_RUTimeSVal
+      [VAR] P1_700_RUTimeSVal_unit = ExtensionObject(TypeId=NodeId(Identifier=0, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), Body=None) (ExtensionObject)
+            NodeId: ns=1;s=P1_700_RUTimeSVal_unit
+    [VAR] P1_710_Swoff BKP = 0.0 (float)
+          NodeId: ns=1;s=P1_710_Swoff BKP
+      [VAR] P1_710_Swoff BKP_unit = ExtensionObject(TypeId=NodeId(Identifier=0, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), Body=None) (ExtensionObject)
+            NodeId: ns=1;s=P1_710_Swoff BKP_unit
+    [VAR] P1_707_SpdSVal = 65.0 (float)
+          NodeId: ns=1;s=P1_707_SpdSVal
+      [VAR] P1_707_SpdSVal_unit = ExtensionObject(TypeId=NodeId(Identifier=0, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), Body=None) (ExtensionObject)
+            NodeId: ns=1;s=P1_707_SpdSVal_unit
+    [VAR] P1_711_SwOn BKP = 0.0 (float)
+          NodeId: ns=1;s=P1_711_SwOn BKP
+      [VAR] P1_711_SwOn BKP_unit = ExtensionObject(TypeId=NodeId(Identifier=0, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), Body=None) (ExtensionObject)
+            NodeId: ns=1;s=P1_711_SwOn BKP_unit
+    [VAR] P1_717_StdbySVal = 66.69000244140625 (float)
+          NodeId: ns=1;s=P1_717_StdbySVal
+      [VAR] P1_717_StdbySVal_unit = ExtensionObject(TypeId=NodeId(Identifier=0, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), Body=None) (ExtensionObject)
+            NodeId: ns=1;s=P1_717_StdbySVal_unit
+    [VAR] P1_708_PwrSVal = 100.0 (float)
+          NodeId: ns=1;s=P1_708_PwrSVal
+      [VAR] P1_708_PwrSVal_unit = ExtensionObject(TypeId=NodeId(Identifier=0, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), Body=None) (ExtensionObject)
+            NodeId: ns=1;s=P1_708_PwrSVal_unit
+    [VAR] P1_701_SpdSwPt1 = 80.0 (float)
+          NodeId: ns=1;s=P1_701_SpdSwPt1
+      [VAR] P1_701_SpdSwPt1_unit = ExtensionObject(TypeId=NodeId(Identifier=0, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), Body=None) (ExtensionObject)
+            NodeId: ns=1;s=P1_701_SpdSwPt1_unit
+    [VAR] P1_719_SpdSwPt2 = 20.0 (float)
+          NodeId: ns=1;s=P1_719_SpdSwPt2
+      [VAR] P1_719_SpdSwPt2_unit = ExtensionObject(TypeId=NodeId(Identifier=0, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), Body=None) (ExtensionObject)
+            NodeId: ns=1;s=P1_719_SpdSwPt2_unit
+    [VAR] P1_721_VentTime = 3600.0 (float)
+          NodeId: ns=1;s=P1_721_VentTime
+      [VAR] P1_721_VentTime_unit = ExtensionObject(TypeId=NodeId(Identifier=0, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), Body=None) (ExtensionObject)
+            NodeId: ns=1;s=P1_721_VentTime_unit
+    [VAR] P1_732_PrsSwPt 2 = 1000.0 (float)
+          NodeId: ns=1;s=P1_732_PrsSwPt 2
+      [VAR] P1_732_PrsSwPt 2_unit = ExtensionObject(TypeId=NodeId(Identifier=0, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), Body=None) (ExtensionObject)
+            NodeId: ns=1;s=P1_732_PrsSwPt 2_unit
+    [VAR] P1_734_PwrOutThrs = 20.0 (float)
+          NodeId: ns=1;s=P1_734_PwrOutThrs
+      [VAR] P1_734_PwrOutThrs_unit = ExtensionObject(TypeId=NodeId(Identifier=0, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), Body=None) (ExtensionObject)
+            NodeId: ns=1;s=P1_734_PwrOutThrs_unit
+    [VAR] P1_728_fanOnTemp = 45.0 (float)
+          NodeId: ns=1;s=P1_728_fanOnTemp
+      [VAR] P1_728_fanOnTemp_unit = ExtensionObject(TypeId=NodeId(Identifier=0, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), Body=None) (ExtensionObject)
+            NodeId: ns=1;s=P1_728_fanOnTemp_unit
+    [VAR] P1_750_Pressure 2 = 0.0 (float)
+          NodeId: ns=1;s=P1_750_Pressure 2
+      [VAR] P1_750_Pressure 2_unit = ExtensionObject(TypeId=NodeId(Identifier=0, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), Body=None) (ExtensionObject)
+            NodeId: ns=1;s=P1_750_Pressure 2_unit
+    [VAR] P1_742_PrsCorrPi 1 = 0.0 (float)
+          NodeId: ns=1;s=P1_742_PrsCorrPi 1
+    [VAR] P1_752_PrsCorrPi 2 = 0.0 (float)
+          NodeId: ns=1;s=P1_752_PrsCorrPi 2
+    [VAR] P1_740_Pressure 1 = 0.0 (float)
+          NodeId: ns=1;s=P1_740_Pressure 1
+      [VAR] P1_740_Pressure 1_unit = ExtensionObject(TypeId=NodeId(Identifier=0, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), Body=None) (ExtensionObject)
+            NodeId: ns=1;s=P1_740_Pressure 1_unit
+    [VAR] P1_739_PrsSn1Name = noSens (str)
+          NodeId: ns=1;s=P1_739_PrsSn1Name
+    [VAR] P1_726_mxPwrOutTm = 10.0 (float)
+          NodeId: ns=1;s=P1_726_mxPwrOutTm
+      [VAR] P1_726_mxPwrOutTm_unit = ExtensionObject(TypeId=NodeId(Identifier=0, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), Body=None) (ExtensionObject)
+            NodeId: ns=1;s=P1_726_mxPwrOutTm_unit
+    [VAR] P1_797_RS485Adr = 1.0 (float)
+          NodeId: ns=1;s=P1_797_RS485Adr
+    [VAR] P1_777_NomSpdConf = 1500.0 (float)
+          NodeId: ns=1;s=P1_777_NomSpdConf
+      [VAR] P1_777_NomSpdConf_unit = ExtensionObject(TypeId=NodeId(Identifier=0, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), Body=None) (ExtensionObject)
+            NodeId: ns=1;s=P1_777_NomSpdConf_unit
+    [VAR] P1_733_PwrOutVolt = 23.0 (float)
+          NodeId: ns=1;s=P1_733_PwrOutVolt
+      [VAR] P1_733_PwrOutVolt_unit = ExtensionObject(TypeId=NodeId(Identifier=0, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), Body=None) (ExtensionObject)
+            NodeId: ns=1;s=P1_733_PwrOutVolt_unit
+    [VAR] P1_730_PrsSwPt 1 = 1000.0 (float)
+          NodeId: ns=1;s=P1_730_PrsSwPt 1
+      [VAR] P1_730_PrsSwPt 1_unit = ExtensionObject(TypeId=NodeId(Identifier=0, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), Body=None) (ExtensionObject)
+            NodeId: ns=1;s=P1_730_PrsSwPt 1_unit
+    [VAR] P1_749_PrsSn2Name = noSens (str)
+          NodeId: ns=1;s=P1_749_PrsSn2Name
+    [VAR] P1_720_VentSpd = 50.0 (float)
+          NodeId: ns=1;s=P1_720_VentSpd
+      [VAR] P1_720_VentSpd_unit = ExtensionObject(TypeId=NodeId(Identifier=0, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), Body=None) (ExtensionObject)
+            NodeId: ns=1;s=P1_720_VentSpd_unit
+  [OBJ] P1C1 (NodeId: ns=1;i=1002)
+    [VAR] P1C1_728_fanOnTemp = 45.0 (float)
+          NodeId: ns=1;s=P1C1_728_fanOnTemp
+      [VAR] P1C1_728_fanOnTemp_unit = ExtensionObject(TypeId=NodeId(Identifier=0, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), Body=None) (ExtensionObject)
+            NodeId: ns=1;s=P1C1_728_fanOnTemp_unit
+  [OBJ] P2 (NodeId: ns=1;i=1003)
+    [VAR] P2_STATUS = 0.0 (float)
+          NodeId: ns=1;s=P2_STATUS
+    [VAR] P2_002_Standby = False (bool)
+          NodeId: ns=1;s=P2_002_Standby
+    [VAR] P2_010_PumpgStatn = False (bool)
+          NodeId: ns=1;s=P2_010_PumpgStatn
+    [VAR] P2_019_Cfg DO2 = 5.0 (float)
+          NodeId: ns=1;s=P2_019_Cfg DO2
+    [VAR] P2_024_Cfg DO1 = 1.0 (float)
+          NodeId: ns=1;s=P2_024_Cfg DO1
+    [VAR] P2_026_SpdSetMode = 0.0 (float)
+          NodeId: ns=1;s=P2_026_SpdSetMode
+    [VAR] P2_060_CtrlViaInt = 2.0 (float)
+          NodeId: ns=1;s=P2_060_CtrlViaInt
+    [VAR] P2_061_IntSelLckd = False (bool)
+          NodeId: ns=1;s=P2_061_IntSelLckd
+    [VAR] P2_310_DrvCurrent = 0.0 (float)
+          NodeId: ns=1;s=P2_310_DrvCurrent
+      [VAR] P2_310_DrvCurrent_unit = ExtensionObject(TypeId=NodeId(Identifier=0, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), Body=None) (ExtensionObject)
+            NodeId: ns=1;s=P2_310_DrvCurrent_unit
+    [VAR] P2_315_NominalSpd = 30.0 (float)
+          NodeId: ns=1;s=P2_315_NominalSpd
+      [VAR] P2_315_NominalSpd_unit = ExtensionObject(TypeId=NodeId(Identifier=0, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), Body=None) (ExtensionObject)
+            NodeId: ns=1;s=P2_315_NominalSpd_unit
+    [VAR] P2_311_OpHrsPump = 267.0 (float)
+          NodeId: ns=1;s=P2_311_OpHrsPump
+      [VAR] P2_311_OpHrsPump_unit = ExtensionObject(TypeId=NodeId(Identifier=0, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), Body=None) (ExtensionObject)
+            NodeId: ns=1;s=P2_311_OpHrsPump_unit
+    [VAR] P2_303_Error code = 000000 (str)
+          NodeId: ns=1;s=P2_303_Error code
+    [VAR] P2_312_Fw version = 010200 (str)
+          NodeId: ns=1;s=P2_312_Fw version
+    [VAR] P2_316_DrvPower = 0.0 (float)
+          NodeId: ns=1;s=P2_316_DrvPower
+      [VAR] P2_316_DrvPower_unit = ExtensionObject(TypeId=NodeId(Identifier=0, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), Body=None) (ExtensionObject)
+            NodeId: ns=1;s=P2_316_DrvPower_unit
+    [VAR] P2_309_ActualSpd = 0.0 (float)
+          NodeId: ns=1;s=P2_309_ActualSpd
+      [VAR] P2_309_ActualSpd_unit = ExtensionObject(TypeId=NodeId(Identifier=0, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), Body=None) (ExtensionObject)
+            NodeId: ns=1;s=P2_309_ActualSpd_unit
+    [VAR] P2_313_DrvVoltage = 24.010000228881836 (float)
+          NodeId: ns=1;s=P2_313_DrvVoltage
+      [VAR] P2_313_DrvVoltage_unit = ExtensionObject(TypeId=NodeId(Identifier=0, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), Body=None) (ExtensionObject)
+            NodeId: ns=1;s=P2_313_DrvVoltage_unit
+    [VAR] P2_354_HW Version = 010100 (str)
+          NodeId: ns=1;s=P2_354_HW Version
+    [VAR] P2_349_ElecName = MVP030 (str)
+          NodeId: ns=1;s=P2_349_ElecName
+    [VAR] P2_330_TempPump = 43.0 (float)
+          NodeId: ns=1;s=P2_330_TempPump
+      [VAR] P2_330_TempPump_unit = ExtensionObject(TypeId=NodeId(Identifier=0, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), Body=None) (ExtensionObject)
+            NodeId: ns=1;s=P2_330_TempPump_unit
+    [VAR] P2_399_NominalSpd = 1800.0 (float)
+          NodeId: ns=1;s=P2_399_NominalSpd
+      [VAR] P2_399_NominalSpd_unit = ExtensionObject(TypeId=NodeId(Identifier=0, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), Body=None) (ExtensionObject)
+            NodeId: ns=1;s=P2_399_NominalSpd_unit
+    [VAR] P2_398_ActualSpd = 0.0 (float)
+          NodeId: ns=1;s=P2_398_ActualSpd
+      [VAR] P2_398_ActualSpd_unit = ExtensionObject(TypeId=NodeId(Identifier=0, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), Body=None) (ExtensionObject)
+            NodeId: ns=1;s=P2_398_ActualSpd_unit
+    [VAR] P2_717_StdbySVal = 66.69000244140625 (float)
+          NodeId: ns=1;s=P2_717_StdbySVal
+      [VAR] P2_717_StdbySVal_unit = ExtensionObject(TypeId=NodeId(Identifier=0, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), Body=None) (ExtensionObject)
+            NodeId: ns=1;s=P2_717_StdbySVal_unit
+    [VAR] P2_707_SpdSVal = 75.0 (float)
+          NodeId: ns=1;s=P2_707_SpdSVal
+      [VAR] P2_707_SpdSVal_unit = ExtensionObject(TypeId=NodeId(Identifier=0, NamespaceIndex=0, NodeIdType=<NodeIdType.TwoByte: 0>), Body=None) (ExtensionObject)
+            NodeId: ns=1;s=P2_707_SpdSVal_unit
+    [VAR] P2_797_RS485Adr = 2.0 (float)
+          NodeId: ns=1;s=P2_797_RS485Adr
+    [VAR] P2_352_FWVERSDRV = None (NoneType)
+          NodeId: ns=1;s=P2_352_FWVERSDRV
+  [OBJ] G1 (NodeId: ns=1;i=1004)
+    [VAR] G1_device-name = gauge/IO (str)
+          NodeId: ns=1;s=G1_device-name
+    [VAR] G1_serial-number = None (NoneType)
+          NodeId: ns=1;s=G1_serial-number
+    [VAR] G1_hw-version = 1.94.0 (str)
+          NodeId: ns=1;s=G1_hw-version
+    [VAR] G1_fw-version = 1.2.0 (str)
+          NodeId: ns=1;s=G1_fw-version
+    [VAR] G1_name = PKR 2x1 (Pi) (str)
+          NodeId: ns=1;s=G1_name
+    [VAR] G1_power = True (bool)
+          NodeId: ns=1;s=G1_power
+    [VAR] G1_pressure = 9.999999680285692e+37 (float)
+          NodeId: ns=1;s=G1_pressure
+      [VAR] G1_pressure_unit = EUInformation(NamespaceUri='http://www.opcfoundation.org/UA/units/un/cefact', UnitId=1835164018, DisplayName=LocalizedText(Locale=None, Text='mbar'), Description=LocalizedText(Locale=None, Text='mbar')) (EUInformation)
+            NodeId: ns=1;s=G1_pressure_unit
+    [VAR] G1_gas-correction-factor = 1.0 (float)
+          NodeId: ns=1;s=G1_gas-correction-factor
+    [VAR] G1_degas = False (bool)
+          NodeId: ns=1;s=G1_degas
+    [VAR] G1_zero = False (bool)
+          NodeId: ns=1;s=G1_zero
+    [VAR] G1_filter = 2.0 (float)
+          NodeId: ns=1;s=G1_filter
+    [VAR] G1_full_scale = 1000.0 (float)
+          NodeId: ns=1;s=G1_full_scale
+    [VAR] G1_gauge_type = PKR 2x1 (Pi) (str)
+          NodeId: ns=1;s=G1_gauge_type
+    [VAR] G1_gas_correction_preset = N2 (str)
+          NodeId: ns=1;s=G1_gas_correction_preset
+    [VAR] G1_di1_value = False (bool)
+          NodeId: ns=1;s=G1_di1_value
+    [VAR] G1_di2_value = False (bool)
+          NodeId: ns=1;s=G1_di2_value
+    [VAR] G1_ai_value = 0.018799999728798866 (float)
+          NodeId: ns=1;s=G1_ai_value
+      [VAR] G1_ai_value_unit = EUInformation(NamespaceUri='http://www.opcfoundation.org/UA/units/un/cefact', UnitId=86, DisplayName=LocalizedText(Locale=None, Text='V'), Description=LocalizedText(Locale=None, Text='V')) (EUInformation)
+            NodeId: ns=1;s=G1_ai_value_unit
+    [VAR] G1_do1_set_value = False (bool)
+          NodeId: ns=1;s=G1_do1_set_value
+    [VAR] G1_do2_set_value = False (bool)
+          NodeId: ns=1;s=G1_do2_set_value
+    [VAR] G1_ao_set_value = 0.0 (float)
+          NodeId: ns=1;s=G1_ao_set_value
+      [VAR] G1_ao_set_value_unit = EUInformation(NamespaceUri='http://www.opcfoundation.org/UA/units/un/cefact', UnitId=86, DisplayName=LocalizedText(Locale=None, Text='V'), Description=LocalizedText(Locale=None, Text='V')) (EUInformation)
+            NodeId: ns=1;s=G1_ao_set_value_unit
+    [VAR] G1_ao_source = 1.0 (float)
+          NodeId: ns=1;s=G1_ao_source
+    [VAR] G1_relay1_set_value = False (bool)
+          NodeId: ns=1;s=G1_relay1_set_value
+    [VAR] G1_relay1_configuration = 0.0 (float)
+          NodeId: ns=1;s=G1_relay1_configuration
+    [VAR] G1_relay2_set_value = False (bool)
+          NodeId: ns=1;s=G1_relay2_set_value
+    [VAR] G1_relay2_configuration = 0.0 (float)
+          NodeId: ns=1;s=G1_relay2_configuration
+============================================================
+Finished browsing.
