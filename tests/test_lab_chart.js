@@ -6,6 +6,7 @@ const vm = require("node:vm");
 
 const html = fs.readFileSync(path.join(__dirname, "../web/lab.html"), "utf8");
 const source = html.slice(html.indexOf("    function renderChart("), html.indexOf("    async function loadHistory("));
+const valueSource = html.slice(html.indexOf("    function displayValue("), html.indexOf("    async function loadSystem("));
 
 class Element {
   constructor(tag) {
@@ -47,6 +48,22 @@ test("chart labels values, engineering units and local time on narrow screens", 
   assert.ok(svg.children.some(child => child.attributes.class === "axis-boundary"));
   assert.ok(svg.children.some(child => child.tag === "polyline"));
   assert.match(svg.attributes["aria-label"], /Torr versus local time/);
+});
+
+test("pressure readings and chart axes use scientific notation", () => {
+  const context = {};
+  vm.runInNewContext(valueSource, context);
+  assert.equal(context.displayValue(0.00438, "Torr"), "4.380e-3 Torr");
+  assert.equal(context.displayValue(1.2e-8, "Torr"), "1.200e-8 Torr");
+  assert.equal(context.displayValue(null, "Torr"), "— Torr");
+  assert.equal(context.displayValue(4.2, "K"), "4.2 K");
+
+  const chart = render([
+    {time: "2026-11-20T12:00:00Z", value: 0.004},
+    {time: "2026-11-20T12:05:00Z", value: 0.005},
+  ]);
+  const labels = chart.children[0].children.filter(child => child.attributes.class === "axis-label");
+  assert.equal(labels.filter(label => /e-3/.test(label.textContent)).length, 5);
 });
 
 test("chart draws isolated values without bridging invalid gaps", () => {

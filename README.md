@@ -135,6 +135,7 @@ existing rows are migrated or modified.
   and readings, so publish only systems and sensors intended for public access.
 - The lab dashboard uses the neo-brutalist theme by default; with `LAB_MODE=1`, `/neo` is an
   additional lab entry point. The legacy `/neo` remains unchanged when lab mode is off.
+  Torr readings and chart axes use scientific notation; stored values are unchanged.
   The live catalog exposes both pressure sensors and the three temperatures, not the unused
   channel 1 voltage. This does not change logging on the Pi or delete stored measurements.
 - For a Model 218 over RS-232, install `pip install '.[pi,tigerdata,lakeshore]'` on the Pi.
