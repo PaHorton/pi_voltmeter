@@ -2,7 +2,7 @@
 version: 1
 systems:
   - id: cryocooler
-    label: Cryocooler
+    label: Cryostat
     sensors:
       - id: pressure
         label: Pressure
