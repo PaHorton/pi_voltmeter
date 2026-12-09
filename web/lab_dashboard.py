@@ -94,13 +94,22 @@ def fetch_latest(system: System) -> List[Dict[str, Any]]:
     if not sensors:
         return []
     sql = (
-        f"SELECT DISTINCT ON (sensor_id) time, sensor_id, instrument_id, native_value, native_unit, "
-        f"value, unit, quality, conversion FROM {_table()} "
-        "WHERE system_id = %s AND sensor_id = ANY(%s) "
-        "ORDER BY sensor_id, time DESC, logger_id DESC, instrument_id DESC"
+        "SELECT m.time, m.sensor_id, m.instrument_id, m.native_value, m.native_unit, "
+        "m.value, m.unit, m.quality, m.conversion "
+        "FROM unnest(%s::text[]) AS requested(sensor_id) "
+        "CROSS JOIN LATERAL ("
+        f"SELECT time FROM {_table()} "
+        "WHERE system_id = %s AND sensor_id = requested.sensor_id "
+        "ORDER BY time DESC LIMIT 1"
+        ") AS newest "
+        "CROSS JOIN LATERAL ("
+        f"SELECT time, sensor_id, instrument_id, native_value, native_unit, value, unit, quality, conversion FROM {_table()} "
+        "WHERE system_id = %s AND sensor_id = requested.sensor_id AND time = newest.time "
+        "ORDER BY logger_id DESC, instrument_id DESC LIMIT 1"
+        ") AS m"
     )
     with _connect() as conn, conn.cursor() as cur:
-        cur.execute(sql, (system.id, sensors))
+        cur.execute(sql, (sensors, system.id, system.id))
         cols = [column.name for column in cur.description]
         return [dict(zip(cols, row)) for row in cur.fetchall()]
 

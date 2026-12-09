@@ -125,9 +125,18 @@
       return node;
     };
     async function getJson(url) {
-      const response = await fetch(url, {headers: {"Accept": "application/json"}});
-      if (!response.ok) throw new Error(response.status === 404 ? "This public system or sensor was not found." : "Lab data is temporarily unavailable.");
-      return response.json();
+      const controller = new AbortController();
+      const timeout = window.setTimeout(() => controller.abort(), 20000);
+      try {
+        const response = await fetch(url, {headers: {"Accept": "application/json"}, signal: controller.signal});
+        if (!response.ok) throw new Error(response.status === 404 ? "This public system or sensor was not found." : "Lab data is temporarily unavailable.");
+        return await response.json();
+      } catch (error) {
+        if (error.name === "AbortError") throw new Error("Lab data request timed out.");
+        throw error;
+      } finally {
+        window.clearTimeout(timeout);
+      }
     }
     function showError(error) {
       root.replaceChildren(el("h1", "", "Unable to load lab data"), el("p", "muted error", error.message));
@@ -169,7 +178,14 @@
       renderSystem();
       await loadHistory();
     }
-    async function refreshLatest() {
+    let refreshPromise = null;
+    function refreshLatest() {
+      if (!refreshPromise) {
+        refreshPromise = refreshLatestOnce().finally(() => { refreshPromise = null; });
+      }
+      return refreshPromise;
+    }
+    async function refreshLatestOnce() {
       const latest = await getJson(`/api/lab/systems/${encodeURIComponent(systemId)}/latest`);
       state.system = latest.system;
       state.sensors = latest.sensors;
@@ -360,13 +376,24 @@
         if (chart && state.history) renderChart(chart, state.history);
       }, 100);
     });
-    (systemId ? loadSystem() : showIndex()).catch(showError);
-    if (systemId) window.setInterval(() => {
-      refreshLatest().catch(error => {
+    let systemLoaded = false;
+    async function pollSystem() {
+      try {
+        if (systemLoaded) await refreshLatest();
+        else {
+          await loadSystem();
+          systemLoaded = true;
+        }
+      } catch (error) {
         const node = document.getElementById("refresh-error");
         if (node) node.textContent = error.message;
-      });
-    }, 15000);
+        else showError(error);
+      } finally {
+        window.setTimeout(pollSystem, 15000);
+      }
+    }
+    if (systemId) pollSystem();
+    else showIndex().catch(showError);
   </script>
 </body>
 </html>

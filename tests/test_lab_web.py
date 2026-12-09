@@ -161,8 +161,10 @@ def test_latest_query_is_select_only_and_scoped_with_parameters(monkeypatch):
     assert cursor.sql.lstrip().startswith("SELECT")
     assert "instrument_id" in cursor.sql.split("FROM", 1)[0]
     assert "FROM public.lab_measurements" in cursor.sql
-    assert "system_id = %s AND sensor_id = ANY(%s)" in cursor.sql
-    assert cursor.params == ("demo-lab", ["pressure", "temperature"])
+    assert "system_id = %s AND sensor_id = requested.sensor_id" in cursor.sql
+    assert "ORDER BY time DESC LIMIT 1" in cursor.sql
+    assert "time = newest.time ORDER BY logger_id DESC, instrument_id DESC LIMIT 1" in cursor.sql
+    assert cursor.params == (["pressure", "temperature"], "demo-lab", "demo-lab")
     pressure, temperature = result["sensors"]
     assert pressure["state"] == "stale" and pressure["value"] == pytest.approx(0.2)
     assert temperature["quality"] == "invalid" and temperature["value"] is None
