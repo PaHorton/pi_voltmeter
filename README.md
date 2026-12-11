@@ -138,9 +138,10 @@ existing rows are migrated or modified.
   Torr readings and chart axes use scientific notation; stored values are unchanged.
   The optional **Smooth Scale** history toggle limits the axis for outliers when
   there are at least 20 valid buckets, using the interquartile range to identify
-  outliers. Edge markers identify values outside the displayed range; turning it
-  off restores the full scale. Outliers can include real changes, and this does
-  not change the underlying measurements.
+  outliers. The most recent valid history bucket remains on the scale, even if it
+  is an outlier. Edge markers identify values outside the displayed range; turning
+  it off restores the full scale. Outliers can include real changes, and this
+  does not change the underlying measurements.
   The live catalog exposes both pressure sensors and the three temperatures, not the unused
   channel 1 voltage. This does not change logging on the Pi or delete stored measurements.
 - For a Model 218 over RS-232, install `pip install '.[pi,tigerdata,lakeshore]'` on the Pi.

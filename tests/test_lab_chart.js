@@ -90,7 +90,7 @@ function pointsFor(values) {
 }
 
 test("Smooth Scale keeps rare high and low spikes as marked, clipped data", () => {
-  const points = pointsFor([...Array.from({length: 98}, (_, i) => 0.001 + (i % 5) * 0.0001), 739, -50]);
+  const points = pointsFor([739, -50, ...Array.from({length: 98}, (_, i) => 0.001 + (i % 5) * 0.0001)]);
   const chart = render(points, true);
   const svg = chart.children[0];
   const labels = svg.children.filter(child => child.attributes.class === "axis-label").map(child => child.textContent);
@@ -122,9 +122,8 @@ test("Smooth Scale preserves full range for small sets and evenly split regimes"
 
 test("Smooth Scale handles more than 5% outliers like the long heater run", () => {
   const values = [
-    ...Array(27).fill(3.9e-11),
+    ...Array(27).fill(3.9e-11), ...Array(12).fill(739),
     ...Array.from({length: 261}, (_, i) => 0.0016 + (i % 16) * 0.00001),
-    ...Array(12).fill(739),
   ];
   const chart = render(pointsFor(values), true);
   const svg = chart.children[0];
@@ -140,12 +139,27 @@ test("Smooth Scale handles more than 5% outliers like the long heater run", () =
 });
 
 test("Smooth Scale handles a flat baseline and a single spike", () => {
-  const chart = render(pointsFor([...Array(99).fill(0.001), 739]), true);
+  const chart = render(pointsFor([739, ...Array(99).fill(0.001)]), true);
   assert.equal(chart.children[0].children.filter(child => child.attributes.class === "chart-overflow").length, 1);
   assert.ok(chart.children[0].children.some(child => child.textContent === "1.0500e-3"));
-  const zeroBaseline = render(pointsFor([...Array(99).fill(0), 0.01]), true);
+  const zeroBaseline = render(pointsFor([0.01, ...Array(99).fill(0)]), true);
   assert.equal(zeroBaseline.children[0].children.filter(child => child.attributes.class === "chart-overflow").length, 1);
   assert.ok(zeroBaseline.children[0].children.some(child => child.textContent === "5.000e-4"));
+});
+
+test("Smooth Scale includes the latest valid bucket, even when it is an outlier", () => {
+  for (const [latest, oldSpike] of [[100, 1000], [-100, -1000]]) {
+    const points = pointsFor([oldSpike, ...Array(48).fill(1), latest, null]);
+    points.push({time: "2026-12-10T00:01:30Z", value: 5000});
+    const chart = render(points, true);
+    const svg = chart.children[0];
+    const axisValues = svg.children.filter(child => child.attributes.class === "axis-label")
+      .map(child => Number(child.textContent)).filter(Number.isFinite);
+    assert.ok(Math.min(...axisValues) <= latest && Math.max(...axisValues) >= latest);
+    const markers = svg.children.filter(child => child.attributes.class === "chart-overflow");
+    assert.ok(markers.some(marker => marker.attributes["aria-label"].includes(`${oldSpike} Torr`)));
+    assert.ok(!markers.some(marker => marker.attributes["aria-label"].includes(`: ${latest} Torr`)));
+  }
 });
 
 test("Smooth Scale toggle redraws cached history and survives sensor panel rerender", () => {

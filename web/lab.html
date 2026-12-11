@@ -62,6 +62,12 @@
     body[data-theme="neo"] .sensor-card.selected { box-shadow:inset 0 0 0 3px #fff,8px 8px 0 #000; }
     body[data-theme="neo"] .system-link:hover, body[data-theme="neo"] .system-link:focus-visible { border-color:#000; }
     body[data-theme="neo"] button, body[data-theme="neo"] select { background:#fff; color:#000; border:3px solid #000; border-radius:0; font-weight:800; }
+    body[data-theme="neo"] .scale-toggle { background:#fff; border:3px solid #000; padding:7px 10px; }
+    body[data-theme="neo"] .scale-toggle input { appearance:none; width:20px; height:20px; margin:0; border:3px solid #000; background:#fff; display:grid; place-content:center; cursor:pointer; }
+    body[data-theme="neo"] .scale-toggle input:checked { background:#a6e22e; }
+    body[data-theme="neo"] .scale-toggle input:checked::after { content:""; width:9px; height:5px; border-left:3px solid #000; border-bottom:3px solid #000; transform:rotate(-45deg) translate(1px,-1px); }
+    body[data-theme="neo"] .scale-toggle input:focus-visible { outline:3px solid #4a95cf; outline-offset:3px; }
+    @media(forced-colors:active) { body[data-theme="neo"] .scale-toggle input { appearance:auto; } body[data-theme="neo"] .scale-toggle input:checked::after { display:none; } }
     body[data-theme="neo"] .sensor-card { border:4px solid #000; }
     body[data-theme="neo"] .dot { background:#185c00; }
     body[data-theme="neo"] .dot.stale, body[data-theme="neo"] .dot.invalid, body[data-theme="neo"] .dot.unavailable, body[data-theme="neo"] .dot.incompatible { background:#b40013; }
@@ -306,6 +312,8 @@
         if (outliers.length) {
           const inliers = sorted.filter(value => value >= lower && value <= upper);
           ymin = inliers[0]; ymax = inliers[inliers.length - 1];
+          const latest = valid.reduce((a, b) => Date.parse(a.time) > Date.parse(b.time) ? a : b);
+          ymin = Math.min(ymin, latest.value); ymax = Math.max(ymax, latest.value);
         }
       }
       if (ymin === ymax) {
