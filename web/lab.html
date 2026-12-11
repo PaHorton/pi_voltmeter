@@ -33,6 +33,7 @@
     .dot { width:8px; height:8px; display:inline-block; border-radius:50%; background:#93e5b7; }
     .dot.stale,.dot.invalid,.dot.unavailable,.dot.incompatible { background:#ff8c70; }
     .toolbar { display:flex; align-items:center; flex-wrap:wrap; gap:10px; }
+    .scale-toggle { display:inline-flex; align-items:center; gap:6px; cursor:pointer; }
     select,button { background:#182321; color:#e7f0ed; border:1px solid #46625a; border-radius:8px; padding:9px 12px; font:inherit; }
     button { cursor:pointer; }
     button:hover { border-color:#91e6be; }
@@ -44,6 +45,7 @@
     .axis-title { fill:#e7f0ed; font:700 12px ui-sans-serif,system-ui,sans-serif; }
     .chart-line { fill:none; stroke:#91e6be; stroke-width:2.5; stroke-linecap:round; stroke-linejoin:round; }
     .chart-point { fill:#10181b; stroke:#91e6be; stroke-width:2; }
+    .chart-overflow { fill:#91e6be; }
     .notice { margin-top:18px; padding:12px 14px; border-left:3px solid #91e6be; background:#1b2926; }
     .error { color:#ffb6a8; }
     footer { margin-top:26px; font-size:.82rem; color:#91a69e; }
@@ -69,6 +71,7 @@
     body[data-theme="neo"] .axis-label, body[data-theme="neo"] .axis-title { fill:#000; }
     body[data-theme="neo"] .chart-line, body[data-theme="neo"] .chart-point { stroke:#2f6f00; }
     body[data-theme="neo"] .chart-point { fill:#f4f2ec; }
+    body[data-theme="neo"] .chart-overflow { fill:#2f6f00; }
     body[data-theme="neo"] .notice { background:#fff; border-left-color:#000; }
     body[data-theme="neo"] .error { color:#9d0010; }
     @media(max-width:520px) { header { padding-top:18px; } main { padding-top:26px; } .card { padding:16px; } }
@@ -87,7 +90,7 @@
     const systemId = path[0] === "systems" && path.length === 2 ? decodeURIComponent(path[1])
       : (path[0] === "lab" || path[0] === "neo") && path[1] === "systems" && path.length === 3 ? decodeURIComponent(path[2]) : null;
     const ranges = ["1m", "5m", "10m", "30m", "1h", "6h", "24h", "7d"];
-    const state = { system: null, sensors: [], selected: null, range: "1h", runs: [], run: null, viewChosen: false };
+    const state = { system: null, sensors: [], selected: null, range: "1h", runs: [], run: null, viewChosen: false, smoothScale: false };
     const defaultOpenRun = () => {
       if (!state.viewChosen) state.run = state.runs.find(run => run.open)?.id ?? null;
       else if (state.run !== null && !state.runs.some(run => run.id === state.run)) state.run = null;
@@ -251,7 +254,19 @@
         else { state.run = null; state.range = value; }
         await loadHistory();
       });
-      toolbar.append(select);
+      const controls = el("div", "toolbar");
+      const scaleLabel = el("label", "scale-toggle");
+      const scaleToggle = el("input");
+      scaleToggle.type = "checkbox";
+      scaleToggle.checked = state.smoothScale;
+      scaleToggle.addEventListener("change", () => {
+        state.smoothScale = scaleToggle.checked;
+        const chart = document.getElementById("history-chart");
+        if (chart && state.history) renderChart(chart, state.history);
+      });
+      scaleLabel.append(scaleToggle, document.createTextNode("Smooth Scale"));
+      controls.append(select, scaleLabel);
+      toolbar.append(controls);
       panel.append(toolbar, el("p", "muted", `Arithmetic average of valid engineering values per time bucket · ${state.selected || "no sensor selected"}`));
       fillViewSelect(select);
       const chart = el("div", "chart-wrap");
@@ -280,7 +295,24 @@
       const w = Math.max(280, chart.clientWidth - 16), h = 280;
       const left = 90, right = w - 18, top = 24, bottom = h - 58;
       let ymin = Math.min(...values), ymax = Math.max(...values);
-      if (ymin === ymax) { const extra = Math.abs(ymin * .05) || 1; ymin -= extra; ymax += extra; }
+      let outliers = [];
+      if (state.smoothScale && values.length >= 20) {
+        const sorted = [...values].sort((a, b) => a - b);
+        const q1 = sorted[Math.floor((sorted.length - 1) * .25)];
+        const q3 = sorted[Math.floor((sorted.length - 1) * .75)];
+        const iqr = q3 - q1;
+        const lower = q1 - 1.5 * iqr, upper = q3 + 1.5 * iqr;
+        outliers = valid.filter(row => row.value < lower || row.value > upper);
+        if (outliers.length && outliers.length <= Math.floor(values.length * .05)) {
+          const inliers = sorted.filter(value => value >= lower && value <= upper);
+          ymin = inliers[0]; ymax = inliers[inliers.length - 1];
+        } else outliers = [];
+      }
+      if (ymin === ymax) {
+        const extra = Math.abs(ymin * .05) || (outliers.length ? Math.min(...outliers.map(row => Math.abs(row.value))) * .05 : 1) || 1;
+        ymin -= extra; ymax += extra;
+      }
+      outliers = outliers.filter(row => row.value < ymin || row.value > ymax);
       const times = rows.map(r => Date.parse(r.time)).filter(Number.isFinite);
       const xmin = Math.min(...times), xmax = Math.max(...times);
       const x = t => left + (xmax === xmin ? .5 : (t - xmin) / (xmax - xmin)) * (right - left);
@@ -326,19 +358,31 @@
           fraction === 0 ? "start" : fraction === 1 ? "end" : "middle", "axis-label");
       }
       text("Local time", (left + right) / 2, h - 9, "middle", "axis-title");
+      const plot = document.createElementNS(svg.namespaceURI, "g");
+      if (outliers.length) {
+        const defs = document.createElementNS(svg.namespaceURI, "defs");
+        const clip = document.createElementNS(svg.namespaceURI, "clipPath");
+        clip.setAttribute("id", "history-plot-clip");
+        const clipRect = document.createElementNS(svg.namespaceURI, "rect");
+        clipRect.setAttribute("x", left); clipRect.setAttribute("y", top);
+        clipRect.setAttribute("width", right - left); clipRect.setAttribute("height", bottom - top);
+        clip.append(clipRect); defs.append(clip); svg.append(defs);
+        plot.setAttribute("clip-path", "url(#history-plot-clip)");
+      }
+      svg.append(plot);
       let segment = [];
       const flush = () => {
         if (segment.length > 1) {
           const poly = document.createElementNS(svg.namespaceURI, "polyline");
           poly.setAttribute("class", "chart-line");
           poly.setAttribute("points", segment.map(p => `${x(p.t)},${y(p.v)}`).join(" "));
-          svg.append(poly);
+          plot.append(poly);
         } else if (segment.length === 1) {
           const point = document.createElementNS(svg.namespaceURI, "circle");
           point.setAttribute("class", "chart-point");
           point.setAttribute("cx", x(segment[0].t)); point.setAttribute("cy", y(segment[0].v));
           point.setAttribute("r", "3");
-          svg.append(point);
+          plot.append(point);
         }
         segment = [];
       };
@@ -348,7 +392,22 @@
         segment.push({t, v: row.value});
       }
       flush();
+      for (const row of outliers) {
+        const px = x(Date.parse(row.time)), high = row.value > ymax;
+        const edge = high ? top : bottom, tip = high ? top + 8 : bottom - 8;
+        const marker = document.createElementNS(svg.namespaceURI, "path");
+        marker.setAttribute("class", "chart-overflow");
+        marker.setAttribute("d", `M ${px} ${edge} l -4 ${tip - edge} h 8 Z`);
+        marker.setAttribute("tabindex", "0");
+        const title = document.createElementNS(svg.namespaceURI, "title");
+        title.textContent = `${new Date(row.time).toLocaleString()}: ${row.value} ${data.unit}`;
+        marker.setAttribute("aria-label", title.textContent);
+        marker.append(title);
+        svg.append(marker);
+      }
       chart.append(svg, el("p", "muted", `${values.length} valid buckets · ${data.unit} · ${new Date(xmax).toLocaleString()} latest`));
+      if (outliers.length) chart.append(el("p", "muted",
+        `Smooth Scale: ${outliers.length} ${outliers.length === 1 ? "value is" : "values are"} beyond the axis limits, marked at the chart edge. Hover over a marker for its value, or turn off Smooth Scale to see the full scale.`));
     }
     async function loadHistory(showLoading = true) {
       const chart = document.getElementById("history-chart");
