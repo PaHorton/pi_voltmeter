@@ -303,10 +303,10 @@
         const iqr = q3 - q1;
         const lower = q1 - 1.5 * iqr, upper = q3 + 1.5 * iqr;
         outliers = valid.filter(row => row.value < lower || row.value > upper);
-        if (outliers.length && outliers.length <= Math.floor(values.length * .05)) {
+        if (outliers.length) {
           const inliers = sorted.filter(value => value >= lower && value <= upper);
           ymin = inliers[0]; ymax = inliers[inliers.length - 1];
-        } else outliers = [];
+        }
       }
       if (ymin === ymax) {
         const extra = Math.abs(ymin * .05) || (outliers.length ? Math.min(...outliers.map(row => Math.abs(row.value))) * .05 : 1) || 1;

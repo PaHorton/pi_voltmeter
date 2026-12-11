@@ -111,13 +111,32 @@ test("Smooth Scale keeps rare high and low spikes as marked, clipped data", () =
   assert.ok(full.children[0].children.some(child => child.textContent === "7.390e+2"));
 });
 
-test("Smooth Scale preserves full range for small sets and sustained changes", () => {
+test("Smooth Scale preserves full range for small sets and evenly split regimes", () => {
   const small = render(pointsFor([1, 1, 1, 100]), true);
-  const sustained = render(pointsFor([...Array(80).fill(1), ...Array(20).fill(100)]), true);
+  const sustained = render(pointsFor([...Array(50).fill(1), ...Array(50).fill(100)]), true);
   for (const chart of [small, sustained]) {
     assert.equal(chart.children[0].children.filter(child => child.attributes.class === "chart-overflow").length, 0);
     assert.ok(chart.children[0].children.some(child => child.textContent === "1.000e+2"));
   }
+});
+
+test("Smooth Scale handles more than 5% outliers like the long heater run", () => {
+  const values = [
+    ...Array(27).fill(3.9e-11),
+    ...Array.from({length: 261}, (_, i) => 0.0016 + (i % 16) * 0.00001),
+    ...Array(12).fill(739),
+  ];
+  const chart = render(pointsFor(values), true);
+  const svg = chart.children[0];
+  assert.equal(svg.children.filter(child => child.attributes.class === "chart-overflow").length, 39);
+  const axisValues = svg.children.filter(child => child.attributes.class === "axis-label")
+    .map(child => Number(child.textContent)).filter(Number.isFinite);
+  assert.ok(Math.max(...axisValues) < 0.002);
+  assert.ok(Math.min(...axisValues) > 0.0015);
+  assert.equal(svg.children.find(child => child.tag === "g").children[0].attributes.points.split(" ").length, 300);
+  assert.match(chart.children[2].textContent, /39 values are beyond/);
+  const full = render(pointsFor(values));
+  assert.ok(full.children[0].children.some(child => child.textContent === "7.390e+2"));
 });
 
 test("Smooth Scale handles a flat baseline and a single spike", () => {
